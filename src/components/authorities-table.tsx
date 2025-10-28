@@ -34,8 +34,12 @@ type AuthoritiesTableProps = {
 
 export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
   const [reports, setReports] = React.useState<Report[]>(initialReports);
-  const [selectedReport, setSelectedReport] = React.useState<Report | null>(null);
+  const [selectedReportId, setSelectedReportId] = React.useState<string | null>(null);
   const { t } = useTranslations();
+  
+  const selectedReport = React.useMemo(() => {
+    return reports.find(report => report.id === selectedReportId) || null;
+  }, [reports, selectedReportId]);
 
   const handleStatusChange = (reportId: string, newStatus: Report['status']) => {
     setReports((prevReports) =>
@@ -73,7 +77,7 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
           </TableHeader>
           <TableBody>
             {reports.map((report) => (
-              <TableRow key={report.id} onClick={() => setSelectedReport(report)} className="cursor-pointer">
+              <TableRow key={report.id} onClick={() => setSelectedReportId(report.id)} className="cursor-pointer">
                 <TableCell>{report.location}</TableCell>
                 <TableCell>{report.problem.replace(/_/g, ' ')}</TableCell>
                 <TableCell>
@@ -114,7 +118,7 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
         </Table>
       </div>
 
-      <Dialog open={!!selectedReport} onOpenChange={(open) => !open && setSelectedReport(null)}>
+      <Dialog open={!!selectedReport} onOpenChange={(open) => !open && setSelectedReportId(null)}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Report Details</DialogTitle>
