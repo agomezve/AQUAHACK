@@ -63,7 +63,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
         <SidebarHeader>
           <Link href="/" className="flex items-center gap-2 text-sidebar-foreground">
             <Image 
-              src="https://lh3.googleusercontent.com/gg-dl/ABS2GSlci7w1lFPPDLS3o92o7qhj5pIQJ-TRxA9p76rbofbj9dldjq49U3LBi9wQWAXlip9icjT5BXoQQrLumBwEh1PPHlq0xqU7AwupY1b_HenGE6mxJFeBQKKvE_Eo_TiToDGHt4DNdiSv6NO8lHfKpltm2YGfs6FqjwCrERfobEc0oOKF8g=s1024-rj"
+              src="https://i.imgur.com/gJZmZ4J.png"
               alt="AquaHack Logo"
               width={24}
               height={24}
