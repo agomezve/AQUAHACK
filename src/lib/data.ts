@@ -25,7 +25,7 @@ export type MapMarkerData = {
 export const reports: Report[] = [
   {
     id: 'REP-001',
-    location: 'Greenwood Park',
+    location: 'Kampala',
     issueType: 'Chemical',
     severity: 'High',
     date: '2024-07-20',
@@ -33,7 +33,7 @@ export const reports: Report[] = [
   },
   {
     id: 'REP-002',
-    location: 'Oakwood River',
+    location: 'Gulu',
     issueType: 'Biological',
     severity: 'Medium',
     date: '2024-07-19',
@@ -41,7 +41,7 @@ export const reports: Report[] = [
   },
   {
     id: 'REP-003',
-    location: 'Willow Creek',
+    location: 'Jinja',
     issueType: 'Physical',
     severity: 'Low',
     date: '2024-07-21',
@@ -49,7 +49,7 @@ export const reports: Report[] = [
   },
   {
     id: 'REP-004',
-    location: 'Maple Lake',
+    location: 'Mbarara',
     issueType: 'Chemical',
     severity: 'Medium',
     date: '2024-07-18',
@@ -57,11 +57,19 @@ export const reports: Report[] = [
   },
   {
     id: 'REP-005',
-    location: 'Sunrise Beach',
+    location: 'Entebbe',
     issueType: 'Biological',
     severity: 'High',
     date: '2024-07-22',
     status: 'In Progress',
+  },
+  {
+    id: 'REP-006',
+    location: 'Fort Portal',
+    issueType: 'Physical',
+    severity: 'Low',
+    date: '2024-07-23',
+    status: 'Received',
   },
 ];
 
@@ -101,7 +109,7 @@ export const mapMarkers: MapMarkerData[] = [
     },
     {
         id: 'MARK-002',
-        position: { lat: 1.5, lng: 32.5 }, // Near Lake Kyoga
+        position: { lat: 2.7725, lng: 32.2896 }, // Gulu
         issueType: 'Biological',
         severity: 'Medium',
         date: '2024-07-19',
@@ -109,10 +117,34 @@ export const mapMarkers: MapMarkerData[] = [
     },
     {
         id: 'MARK-003',
-        position: { lat: 2.7725, lng: 32.2896 }, // Gulu
+        position: { lat: 0.4244, lng: 33.2044 }, // Jinja
         issueType: 'Physical',
         severity: 'Low',
         date: '2024-07-21',
+        status: 'Received',
+    },
+    {
+        id: 'MARK-004',
+        position: { lat: -0.6072, lng: 30.6552 }, // Mbarara
+        issueType: 'Chemical',
+        severity: 'Medium',
+        date: '2024-07-18',
+        status: 'Resolved',
+    },
+    {
+        id: 'MARK-005',
+        position: { lat: 0.056, lng: 32.46 }, // Entebbe
+        issueType: 'Biological',
+        severity: 'High',
+        date: '2024-07-22',
+        status: 'In Progress',
+    },
+    {
+        id: 'MARK-006',
+        position: { lat: 0.656, lng: 30.275 }, // Fort Portal
+        issueType: 'Physical',
+        severity: 'Low',
+        date: '2024-07-23',
         status: 'Received',
     },
 ];
