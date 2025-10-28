@@ -19,6 +19,7 @@ export default function ResourcesPage() {
   const boilingWaterImage = PlaceHolderImages.find(p => p.id === 'resource-boiling-water');
   const waterFilterImage = PlaceHolderImages.find(p => p.id === 'resource-water-filter');
   const chemicalDisinfectionImage = PlaceHolderImages.find(p => p.id === 'resource-chemical-disinfection');
+  const storingWaterImage = PlaceHolderImages.find(p => p.id === 'resource-storing-water');
   const { t } = useTranslations();
 
   const resources = useMemo(() => [
@@ -36,13 +37,14 @@ export default function ResourcesPage() {
       id: 'res-3',
       question: t('res-3-q'),
       answer: t('res-3-a'),
+      image: storingWaterImage
     },
     {
       id: 'res-4',
       question: t('res-4-q'),
       answer: t('res-4-a'),
     },
-  ], [t]);
+  ], [t, storingWaterImage]);
   
   const waterTreatmentMethods = useMemo(() => [
     {
@@ -96,6 +98,17 @@ export default function ResourcesPage() {
                   {resource.question}
                 </AccordionTrigger>
                 <AccordionContent className="whitespace-pre-line text-muted-foreground">
+                  {resource.image && (
+                    <div className="relative my-4 h-48 w-full overflow-hidden rounded-md">
+                        <Image 
+                            src={resource.image.imageUrl}
+                            alt={resource.image.description}
+                            fill
+                            className="object-cover"
+                            data-ai-hint={resource.image.imageHint}
+                        />
+                    </div>
+                  )}
                   {resource.id === 'res-2' ? (
                     <>
                       <p className="mb-4">{t('res-2-intro')}</p>
