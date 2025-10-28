@@ -38,6 +38,24 @@ export default function ResourcesPage() {
       answer: t('res-4-a'),
     },
   ], [t]);
+  
+  const waterTreatmentMethods = useMemo(() => [
+    {
+        id: 'treat-1',
+        question: t('res-2-method-1-q'),
+        answer: t('res-2-method-1-a'),
+    },
+    {
+        id: 'treat-2',
+        question: t('res-2-method-2-q'),
+        answer: t('res-2-method-2-a'),
+    },
+    {
+        id: 'treat-3',
+        question: t('res-2-method-3-q'),
+        answer: t('res-2-method-3-a'),
+    },
+  ], [t]);
 
   return (
     <div className="container mx-auto max-w-4xl py-8">
@@ -70,7 +88,25 @@ export default function ResourcesPage() {
                   {resource.question}
                 </AccordionTrigger>
                 <AccordionContent className="whitespace-pre-line text-muted-foreground">
-                  {resource.answer}
+                  {resource.id === 'res-2' ? (
+                    <>
+                      <p className="mb-4">{t('res-2-intro')}</p>
+                      <Accordion type="single" collapsible className="w-full">
+                        {waterTreatmentMethods.map((method) => (
+                          <AccordionItem value={method.id} key={method.id}>
+                            <AccordionTrigger className="font-semibold text-foreground/80">
+                              {method.question}
+                            </AccordionTrigger>
+                            <AccordionContent className="whitespace-pre-line text-muted-foreground">
+                              {method.answer}
+                            </AccordionContent>
+                          </AccordionItem>
+                        ))}
+                      </Accordion>
+                    </>
+                  ) : (
+                    resource.answer
+                  )}
                 </AccordionContent>
               </AccordionItem>
             ))}
