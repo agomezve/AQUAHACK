@@ -3,10 +3,11 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import en from '@/locales/en.json';
 import es from '@/locales/es.json';
+import sw from '@/locales/sw.json';
 
-const translations = { en, es };
+const translations = { en, es, sw };
 
-type Language = 'en' | 'es';
+type Language = 'en' | 'es' | 'sw';
 
 type TranslationsContextType = {
   language: Language;
@@ -21,8 +22,8 @@ export const TranslationsProvider = ({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     const browserLang = navigator.language.split('-')[0];
-    if (browserLang === 'es') {
-      setLanguageState('es');
+    if (browserLang === 'es' || browserLang === 'sw') {
+      setLanguageState(browserLang);
     }
   }, []);
 

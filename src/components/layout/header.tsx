@@ -36,6 +36,7 @@ export function Header() {
           <SelectContent>
             <SelectItem value="en">English</SelectItem>
             <SelectItem value="es">Español</SelectItem>
+            <SelectItem value="sw">Kiswahili</SelectItem>
           </SelectContent>
         </Select>
       </div>
