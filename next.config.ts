@@ -45,6 +45,12 @@ const nextConfig: NextConfig = {
         hostname: 'campingsport.es',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'noticiasdelaciencia.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
