@@ -33,5 +33,13 @@
   "resolved": "Resolved",
   "waterSafetyGuide": "Water Safety Guide",
   "waterSafetyGuideDescription": "Your guide to identifying and preventing water contamination.",
-  "faq": "Frequently Asked Questions"
+  "faq": "Frequently Asked Questions",
+  "res-1-q": "What are the common signs of water contamination?",
+  "res-1-a": "Common signs include unusual taste or smell (like bleach, gasoline, or fish), discoloration (cloudy, brown, or green water), and the presence of particles or sediment. If you notice any of these, avoid using the water and report it immediately.",
+  "res-2-q": "What should I do if I suspect my water is contaminated?",
+  "res-2-a": "Do not drink, cook with, or bathe in the water. Use an alternative water source like bottled water if possible. Report the issue to your local water authority and through our app. Seek medical attention if you or your family members show symptoms of illness.",
+  "res-3-q": "How can I prevent water contamination at home?",
+  "res-3-a": "You can prevent contamination by properly disposing of hazardous household chemicals, avoiding flushing non-degradable items, maintaining your septic system, and using water filters. Regularly check your pipes for leaks or damage.",
+  "res-4-q": "What are the health risks of drinking contaminated water?",
+  "res-4-a": "Contaminated water can cause a range of health issues, from gastrointestinal problems like diarrhea and vomiting to more severe conditions like typhoid, cholera, and long-term effects from chemical exposure. Vulnerable populations like children and the elderly are at higher risk."
 }

@@ -33,5 +33,13 @@
   "resolved": "Resuelto",
   "waterSafetyGuide": "Guía de Seguridad del Agua",
   "waterSafetyGuideDescription": "Tu guía para identificar y prevenir la contaminación del agua.",
-  "faq": "Preguntas Frecuentes"
+  "faq": "Preguntas Frecuentes",
+  "res-1-q": "¿Cuáles son las señales comunes de contaminación del agua?",
+  "res-1-a": "Las señales comunes incluyen sabor u olor inusual (como a cloro, gasolina o pescado), decoloración (agua turbia, marrón o verde) y la presencia de partículas o sedimentos. Si notas alguno de estos, evita usar el agua e infórmalo de inmediato.",
+  "res-2-q": "¿Qué debo hacer si sospecho que mi agua está contaminada?",
+  "res-2-a": "No bebas, cocines ni te bañes con el agua. Usa una fuente de agua alternativa como agua embotellada si es posible. Informa el problema a tu autoridad local del agua y a través de nuestra aplicación. Busca atención médica si tú o los miembros de tu familia muestran síntomas de enfermedad.",
+  "res-3-q": "¿Cómo puedo prevenir la contaminación del agua en casa?",
+  "res-3-a": "Puedes prevenir la contaminación desechando adecuadamente los productos químicos domésticos peligrosos, evitando tirar artículos no degradables por el inodoro, manteniendo tu sistema séptico y usando filtros de agua. Revisa regularmente tus tuberías en busca de fugas o daños.",
+  "res-4-q": "¿Cuáles son los riesgos para la salud de beber agua contaminada?",
+  "res-4-a": "El agua contaminada puede causar una variedad de problemas de salud, desde problemas gastrointestinales como diarrea y vómitos hasta afecciones más graves como fiebre tifoidea, cólera y efectos a largo plazo por exposición a productos químicos. Las poblaciones vulnerables como los niños y los ancianos corren un mayor riesgo."
 }
