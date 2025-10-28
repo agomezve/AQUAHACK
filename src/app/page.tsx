@@ -78,6 +78,13 @@ export default function DashboardPage() {
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20" />
           <div className="absolute flex h-full flex-col justify-end p-4 md:p-8">
+            <Image
+              src="https://i.imgur.com/Omvscmk.png"
+              alt="AquaHack App Logo"
+              width={64}
+              height={64}
+              className="mb-4 h-16 w-16"
+            />
             <h1 className="text-2xl font-bold text-white md:text-4xl">
               {t('missionTitle')}
             </h1>
