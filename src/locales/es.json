@@ -1,3 +1,4 @@
+
 {
   "home": "Inicio",
   "aiChatReport": "Informe por Chat IA",
@@ -74,6 +75,21 @@
   "report_desc_4": "Un fuerte olor a químicos o aguas residuales proviene del agua del pozo. La gente se niega a usarla.",
   "report_desc_5": "Se encontró un animal pequeño, posiblemente una rata, flotando en el pozo abierto esta mañana. El agua está contaminada.",
   "report_desc_6": "La bomba no está rota, pero tiene una fuga importante en la base y la presión del agua es muy baja. Tarda 10 minutos en llenar un bidón.",
+  "report_desc_7": "El agua del manantial protegido está muy marrón después de las fuertes lluvias de anoche. No se puede usar para beber.",
+  "report_desc_8": "Varias familias en la Zona 2 informan de diarrea acuosa aguda. Sospechamos que el pozo (WB-04) está contaminado.",
+  "report_desc_9": "El pozo comunitario cerca del matadero tiene un olor muy fuerte a carne podrida. Es imposible de beber.",
+  "report_desc_10": "La bomba sigue funcionando, pero los pernos de la base están flojos y la base de hormigón está agrietada. El agua se está acumulando a su alrededor.",
+  "report_desc_11": "Una cabra cayó en el pozo comunitario abierto ayer. El agua está completamente contaminada.",
+  "report_desc_12": "El agua del grifo sabe a productos químicos, posiblemente de la fábrica cercana. Quema un poco la garganta.",
+  "report_desc_13": "El canal de drenaje de la bomba está bloqueado. Se ha formado un charco grande y maloliente en la base, y tememos que se esté filtrando de nuevo en el pozo.",
+  "report_desc_14": "El agua recolectada del tanque de captación de agua de lluvia superficial muestra pequeñas larvas que se retuercen. La tapa del tanque está rota.",
+  "report_desc_15": "El agua del grifo comunitario (alimentado por gravedad) es verdosa y turbia. Se sospecha una proliferación de algas en el tanque de origen.",
+  "report_desc_16": "Algunas personas se han quejado de un ligero malestar estomacal después de beber del manantial. No es grave, pero es preocupante.",
+  "report_desc_17": "La bomba es muy difícil de usar. Bombea principalmente aire y solo sale un pequeño chorro de agua.",
+  "report_desc_18": "El agua del manantial protegido huele como la letrina cercana, especialmente después de la lluvia. Alto riesgo de cólera.",
+  "report_desc_19": "Hay una película aceitosa en la superficie del agua del pozo. La comunidad está preocupada por la contaminación de la extracción de petróleo.",
+  "report_desc_20": "Muchas hormigas y moscas muertas flotan en el agua del pozo. La tapa no sella correctamente.",
+  "report_desc_21": "Urgente: Un niño vomitó inmediatamente después de beber agua del pozo en la aldea de Rubondo. La fuente necesita ser analizada ahora.",
   "potableWater": "Agua Potable",
   "potableWaterMap": "Mapa de Agua Potable",
   "potableWaterPoint": "Punto de Agua Potable",
@@ -104,3 +120,5 @@
   "dashboard_authorities_cta": "Acceder al Panel",
   "showFilters": "Mostrar Filtros"
 }
+
+    

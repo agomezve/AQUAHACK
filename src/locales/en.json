@@ -1,3 +1,4 @@
+
 {
   "home": "Home",
   "aiChatReport": "AI Chat Report",
@@ -74,6 +75,21 @@
   "report_desc_4": "A strong chemical or sewage smell is coming from the well water. People are refusing to use it.",
   "report_desc_5": "A small animal, possibly a rat, was found floating in the open well this morning. The water is contaminated.",
   "report_desc_6": "The pump is not broken, but it is leaking badly at the base and the water pressure is very low. It takes 10 minutes to fill one jerrycan.",
+  "report_desc_7": "Water from the protected spring is very brown after the heavy rainfall last night. It is unusable for drinking.",
+  "report_desc_8": "Multiple families in Zone 2 report acute watery diarrhea. We suspect the borehole (WB-04) is contaminated.",
+  "report_desc_9": "The community well near the abattoir has a very strong smell of rotten meat. Impossible to drink.",
+  "report_desc_10": "Pump is still working but the bolts at the base are loose and the concrete pad is cracked. Water is pooling around it.",
+  "report_desc_11": "A goat fell into the community open well yesterday. The water is completely contaminated.",
+  "report_desc_12": "Water from the tap tastes like chemicals, possibly from the nearby factory. It burns the throat slightly.",
+  "report_desc_13": "The pump drainage channel is blocked. A large, smelly puddle has formed at the base, and we fear it is seeping back into the well.",
+  "report_desc_14": "Water collected from the surface rainwater harvesting tank shows small wiggling larvae. The tank cover is broken.",
+  "report_desc_15": "The water from the community tap (gravity feed) is greenish and hazy. Suspect algal bloom in the source tank.",
+  "report_desc_16": "A few people have complained of mild stomach upset after drinking from the spring. Not severe, but concerning.",
+  "report_desc_17": "The pump is very difficult to use. It pumps mostly air and only a small trickle of water comes out.",
+  "report_desc_18": "Water from the protected spring smells like the nearby latrine, especially after the rain. High risk of cholera.",
+  "report_desc_19": "There is an oily film on the surface of the water from the borehole. Community is worried about oil drilling contamination.",
+  "report_desc_20": "Many dead ants and flies are floating in the water from the well. The cover does not seal properly.",
+  "report_desc_21": "Urgent: Child vomited immediately after drinking water from the borehole in Rubondo village. Source needs testing now.",
   "potableWater": "Potable Water",
   "potableWaterMap": "Potable Water Map",
   "potableWaterPoint": "Potable Water Point",
@@ -104,3 +120,5 @@
   "dashboard_authorities_cta": "Access Panel",
   "showFilters": "Show Filters"
 }
+
+    
