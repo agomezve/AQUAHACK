@@ -19,9 +19,9 @@ type PriorityColors = {
 }
 
 const priorityColors: PriorityColors = {
-    LOW: { background: '#34D399', glyphColor: '#ffffff', borderColor: '#10B981' }, // green
-    MEDIUM: { background: '#FBBF24', glyphColor: '#ffffff', borderColor: '#F59E0B' }, // amber
-    HIGH: { background: 'hsl(var(--destructive))', glyphColor: 'hsl(var(--destructive-foreground))', borderColor: 'hsl(var(--destructive))' }, // red from theme
+    LOW: { background: '#FBBF24', glyphColor: '#ffffff', borderColor: '#F59E0B' }, // Yellow/Amber
+    MEDIUM: { background: '#F97316', glyphColor: '#ffffff', borderColor: '#EA580C' }, // Orange
+    HIGH: { background: 'hsl(var(--destructive))', glyphColor: 'hsl(var(--destructive-foreground))', borderColor: 'hsl(var(--destructive))' }, // Red
 };
 
 export function ContaminationMap({ markers }: { markers: MapMarkerData[] }) {
