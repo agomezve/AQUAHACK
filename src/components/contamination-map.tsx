@@ -43,15 +43,15 @@ export function ContaminationMap({ markers }: { markers: MapMarkerData[] }) {
   }
 
   const defaultCenter = {
-    lat: 34.052235,
-    lng: -118.243683,
+    lat: 1.3733,
+    lng: 32.2903,
   };
 
   return (
     <APIProvider apiKey={API_KEY}>
       <Map
         mapId={'a7b472e3347a55b3'}
-        defaultZoom={13}
+        defaultZoom={7}
         defaultCenter={defaultCenter}
         gestureHandling={'greedy'}
         disableDefaultUI={true}
@@ -79,7 +79,7 @@ export function ContaminationMap({ markers }: { markers: MapMarkerData[] }) {
               <CardHeader className="p-2">
                 <CardTitle className="flex items-center justify-between text-base">
                   Incident Report
-                  <Badge variant={marker.status === 'Resolved' ? 'secondary' : 'default'} className={
+                  <Badge variant={markers.find(m => m.id === selectedMarkerId)?.status === 'Resolved' ? 'secondary' : 'default'} className={
                     markers.find(m => m.id === selectedMarkerId)?.severity === 'High' ? 'bg-destructive text-destructive-foreground' : ''
                   }>
                     {markers.find(m => m.id === selectedMarkerId)?.severity}

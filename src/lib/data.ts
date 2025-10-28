@@ -93,7 +93,7 @@ export const resources: Resource[] = [
 export const mapMarkers: MapMarkerData[] = [
     {
         id: 'MARK-001',
-        position: { lat: 34.0522, lng: -118.2437 },
+        position: { lat: 0.3476, lng: 32.5825 }, // Kampala
         issueType: 'Chemical',
         severity: 'High',
         date: '2024-07-20',
@@ -101,7 +101,7 @@ export const mapMarkers: MapMarkerData[] = [
     },
     {
         id: 'MARK-002',
-        position: { lat: 34.055, lng: -118.25 },
+        position: { lat: 1.5, lng: 32.5 }, // Near Lake Kyoga
         issueType: 'Biological',
         severity: 'Medium',
         date: '2024-07-19',
@@ -109,7 +109,7 @@ export const mapMarkers: MapMarkerData[] = [
     },
     {
         id: 'MARK-003',
-        position: { lat: 34.048, lng: -118.24 },
+        position: { lat: 2.7725, lng: 32.2896 }, // Gulu
         issueType: 'Physical',
         severity: 'Low',
         date: '2024-07-21',
