@@ -65,8 +65,20 @@ export default function DashboardPage() {
 
   return (
     <div className="container mx-auto flex flex-1 flex-col py-8">
-      <Card className="mb-8 overflow-hidden">
-        <div className="relative h-64 w-full">
+      <Card className="mb-8 flex flex-col overflow-hidden">
+        <div className="flex items-center gap-4 bg-card p-4">
+          <Image
+            src="https://i.imgur.com/Omvscmk.png"
+            alt="AquaHack App Logo"
+            width={48}
+            height={48}
+            className="h-12 w-12"
+          />
+          <h1 className="text-2xl font-bold text-foreground">
+            AquaHack
+          </h1>
+        </div>
+        <div className="relative h-56 w-full">
           {heroImage && (
             <Image
               src={heroImage.imageUrl}
@@ -76,19 +88,12 @@ export default function DashboardPage() {
               className="object-cover"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20" />
-          <div className="absolute flex h-full flex-col justify-end p-4 md:p-8">
-            <Image
-              src="https://i.imgur.com/Omvscmk.png"
-              alt="AquaHack App Logo"
-              width={64}
-              height={64}
-              className="mb-4 h-16 w-16"
-            />
-            <h1 className="text-2xl font-bold text-white md:text-4xl">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+          <div className="absolute flex h-full flex-col justify-end p-4 md:p-6">
+            <h2 className="text-xl font-bold text-white md:text-3xl">
               {t('missionTitle')}
-            </h1>
-            <p className="mt-2 max-w-2xl text-base text-gray-200 md:text-lg">
+            </h2>
+            <p className="mt-2 max-w-2xl text-base text-gray-200">
               {t('missionDescription')}
             </p>
           </div>
