@@ -3,6 +3,7 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import { MainLayout } from '@/components/layout/main-layout';
 import { Toaster } from '@/components/ui/toaster';
+import { TranslationsProvider } from '@/hooks/use-translations';
 
 export const metadata: Metadata = {
   title: 'AquaHack',
@@ -25,7 +26,9 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('font-body antialiased')}>
-        <MainLayout>{children}</MainLayout>
+        <TranslationsProvider>
+          <MainLayout>{children}</MainLayout>
+        </TranslationsProvider>
         <Toaster />
       </body>
     </html>

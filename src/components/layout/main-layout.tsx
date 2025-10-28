@@ -17,32 +17,35 @@ import {
 import { Logo } from '@/components/icons/logo';
 import { cn } from '@/lib/utils';
 import { Header } from './header';
+import { useTranslations } from '@/hooks/use-translations';
 
-const menuItems = [
-  {
-    href: '/',
-    label: 'Report Issue',
-    icon: MessageCircle,
-  },
-  {
-    href: '/map',
-    label: 'Contamination Map',
-    icon: Map,
-  },
-  {
-    href: '/resources',
-    label: 'Resources',
-    icon: BookOpen,
-  },
-  {
-    href: '/authorities',
-    label: 'Authorities Panel',
-    icon: Shield,
-  },
-];
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { t } = useTranslations();
+
+  const menuItems = [
+    {
+      href: '/',
+      label: t('reportIssue'),
+      icon: MessageCircle,
+    },
+    {
+      href: '/map',
+      label: t('contaminationMap'),
+      icon: Map,
+    },
+    {
+      href: '/resources',
+      label: t('resources'),
+      icon: BookOpen,
+    },
+    {
+      href: '/authorities',
+      label: t('authoritiesPanel'),
+      icon: Shield,
+    },
+  ];
 
   return (
     <SidebarProvider>

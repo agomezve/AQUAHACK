@@ -1,4 +1,6 @@
-import { resources } from '@/lib/data';
+'use client';
+
+import { resources as defaultResources } from '@/lib/data';
 import {
   Accordion,
   AccordionContent,
@@ -8,9 +10,35 @@ import {
 import Image from 'next/image';
 import { Card } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useTranslations } from '@/hooks/use-translations';
+import { useMemo } from 'react';
 
 export default function ResourcesPage() {
   const heroImage = PlaceHolderImages[0];
+  const { t } = useTranslations();
+
+  const resources = useMemo(() => [
+    {
+      id: 'res-1',
+      question: t('res-1-q'),
+      answer: t('res-1-a'),
+    },
+    {
+      id: 'res-2',
+      question: t('res-2-q'),
+      answer: t('res-2-a'),
+    },
+    {
+      id: 'res-3',
+      question: t('res-3-q'),
+      answer: t('res-3-a'),
+    },
+    {
+      id: 'res-4',
+      question: t('res-4-q'),
+      answer: t('res-4-a'),
+    },
+  ], [t]);
 
   return (
     <div className="container mx-auto max-w-4xl py-8">
@@ -26,15 +54,15 @@ export default function ResourcesPage() {
              />
              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
              <div className="absolute bottom-0 left-0 p-6">
-                <h1 className="text-3xl font-bold text-white">Water Safety Guide</h1>
-                <p className="text-gray-200">Your guide to identifying and preventing water contamination.</p>
+                <h1 className="text-3xl font-bold text-white">{t('waterSafetyGuide')}</h1>
+                <p className="text-gray-200">{t('waterSafetyGuideDescription')}</p>
              </div>
            </div>
         )}
        
         <div className="p-6">
           <h2 className="mb-4 text-2xl font-semibold text-primary">
-            Frequently Asked Questions
+            {t('faq')}
           </h2>
           <Accordion type="single" collapsible className="w-full">
             {resources.map((resource) => (

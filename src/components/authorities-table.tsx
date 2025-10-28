@@ -19,6 +19,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { type Report } from '@/lib/data';
 import { cn } from '@/lib/utils';
+import { useTranslations } from '@/hooks/use-translations';
 
 type AuthoritiesTableProps = {
   initialReports: Report[];
@@ -26,6 +27,7 @@ type AuthoritiesTableProps = {
 
 export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
   const [reports, setReports] = React.useState<Report[]>(initialReports);
+  const { t } = useTranslations();
 
   const handleStatusChange = (reportId: string, newStatus: Report['status']) => {
     setReports((prevReports) =>
@@ -53,12 +55,12 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Report ID</TableHead>
-            <TableHead>Location</TableHead>
-            <TableHead>Issue Type</TableHead>
-            <TableHead>Severity</TableHead>
-            <TableHead>Date</TableHead>
-            <TableHead className="w-[150px]">Status</TableHead>
+            <TableHead>{t('reportId')}</TableHead>
+            <TableHead>{t('location')}</TableHead>
+            <TableHead>{t('issueType')}</TableHead>
+            <TableHead>{t('severity')}</TableHead>
+            <TableHead>{t('date')}</TableHead>
+            <TableHead className="w-[150px]">{t('status')}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -84,12 +86,12 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
                     report.status === 'Resolved' && 'border-green-500',
                     report.status === 'In Progress' && 'border-amber-500',
                   )}>
-                    <SelectValue placeholder="Set Status" />
+                    <SelectValue placeholder={t('setStatus')} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Received">Received</SelectItem>
-                    <SelectItem value="In Progress">In Progress</SelectItem>
-                    <SelectItem value="Resolved">Resolved</SelectItem>
+                    <SelectItem value="Received">{t('received')}</SelectItem>
+                    <SelectItem value="In Progress">{t('inProgress')}</SelectItem>
+                    <SelectItem value="Resolved">{t('resolved')}</SelectItem>
                   </SelectContent>
                 </Select>
               </TableCell>

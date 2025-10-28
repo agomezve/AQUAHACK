@@ -65,6 +65,8 @@ export const reports: Report[] = [
   },
 ];
 
+// Note: The content of resources is now managed in en.json and es.json
+// This remains as a structural example but is not directly used in the UI anymore.
 export const resources: Resource[] = [
   {
     id: 'res-1',

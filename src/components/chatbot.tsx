@@ -11,6 +11,7 @@ import { Bot, Mic, Send, User } from 'lucide-react';
 import * as React from 'react';
 import { Logo } from './icons/logo';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
+import { useTranslations } from '@/hooks/use-translations';
 
 type Message = {
   id: string;
@@ -23,6 +24,7 @@ export function Chatbot() {
   const [input, setInput] = React.useState('');
   const { toast } = useToast();
   const scrollAreaRef = React.useRef<HTMLDivElement>(null);
+  const { t, language } = useTranslations();
 
   React.useEffect(() => {
     // Add initial welcome message
@@ -30,11 +32,10 @@ export function Chatbot() {
       {
         id: 'start',
         role: 'bot',
-        content:
-          'Welcome to AquaHack. Please describe the water issue you are facing, including the location and severity. You can use text or voice.',
+        content: t('welcomeMessage'),
       },
     ]);
-  }, []);
+  }, [t]);
 
   React.useEffect(() => {
     // Scroll to bottom when new messages are added
@@ -51,18 +52,21 @@ export function Chatbot() {
     if (!input.trim()) return;
 
     const userMessage: Message = { id: Date.now().toString(), role: 'user', content: input };
-    const loadingMessage: Message = { id: 'loading', role: 'loading', content: 'Analyzing...' };
+    const loadingMessage: Message = { id: 'loading', role: 'loading', content: t('analyzing') };
     setMessages((prev) => [...prev, userMessage, loadingMessage]);
     setInput('');
 
     try {
-      const result = await reportIssueViaChatbot({ issueDescription: input });
+      const result = await reportIssueViaChatbot({ 
+        issueDescription: input,
+        userLanguage: language,
+      });
 
       if (result.issueType === 'Unknown' || result.severity === 'Unknown' || result.location === 'Unknown') {
         const clarificationMessage: Message = {
             id: Date.now().toString() + '-clarification',
             role: 'bot',
-            content: "I couldn't fully understand the issue. Please provide a more detailed description including the location, type of contamination you observe, and how severe it seems.",
+            content: t('clarificationMessage'),
         };
         setMessages((prev) => prev.filter((m) => m.id !== 'loading').concat(clarificationMessage));
         return;
@@ -70,18 +74,16 @@ export function Chatbot() {
 
       const botResponseContent = (
         <div className="space-y-2">
-          <p>
-            Thank you for your report. I've analyzed the information and generated a report for the authorities.
-          </p>
+          <p>{t('reportThanks')}</p>
           <Alert variant="destructive">
             <Bot className="h-4 w-4" />
-            <AlertTitle>Immediate Guidance</AlertTitle>
+            <AlertTitle>{t('immediateGuidance')}</AlertTitle>
             <AlertDescription>{result.guidance}</AlertDescription>
           </Alert>
           <div className="text-xs text-muted-foreground space-y-1 pt-2">
-            <p><strong>Issue Type:</strong> {result.issueType}</p>
-            <p><strong>Severity:</strong> {result.severity}</p>
-            <p><strong>Location:</strong> {result.location}</p>
+            <p><strong>{t('issueType')}:</strong> {result.issueType}</p>
+            <p><strong>{t('severity')}:</strong> {result.severity}</p>
+            <p><strong>{t('location')}:</strong> {result.location}</p>
           </div>
         </div>
       );
@@ -93,21 +95,21 @@ export function Chatbot() {
       const errorMessage: Message = {
         id: Date.now().toString() + '-error',
         role: 'bot',
-        content: 'Sorry, I encountered an error. Please try again.',
+        content: t('errorProcessing'),
       };
       setMessages((prev) => prev.filter((m) => m.id !== 'loading').concat(errorMessage));
       toast({
         variant: 'destructive',
-        title: 'Error',
-        description: 'Could not process the report.',
+        title: t('errorToastTitle'),
+        description: t('errorToastDescription'),
       });
     }
   };
 
   const handleMicClick = () => {
     toast({
-      title: 'Voice input coming soon!',
-      description: 'This feature is currently under development.',
+      title: t('voiceInputSoon'),
+      description: t('voiceInputWip'),
     });
   };
 
@@ -151,17 +153,17 @@ export function Chatbot() {
           <Input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Describe the issue..."
+            placeholder={t('describeIssue')}
             className="flex-1"
             autoComplete="off"
           />
           <Button type="button" variant="ghost" size="icon" onClick={handleMicClick}>
             <Mic className="h-5 w-5" />
-            <span className="sr-only">Use voice</span>
+            <span className="sr-only">{t('useVoice')}</span>
           </Button>
           <Button type="submit" size="icon">
             <Send className="h-5 w-5" />
-            <span className="sr-only">Send</span>
+            <span className="sr-only">{t('send')}</span>
           </Button>
         </form>
       </div>

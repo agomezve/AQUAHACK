@@ -1,15 +1,20 @@
+'use client';
+
 import { AuthoritiesTable } from '@/components/authorities-table';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { reports } from '@/lib/data';
+import { useTranslations } from '@/hooks/use-translations';
 
 export default function AuthoritiesPage() {
+  const { t } = useTranslations();
+
   return (
     <div className="container mx-auto py-8">
       <Card>
         <CardHeader>
-          <CardTitle>Reports Dashboard</CardTitle>
+          <CardTitle>{t('reportsDashboard')}</CardTitle>
           <CardDescription>
-            View and manage all user-submitted water contamination reports.
+            {t('reportsDashboardDescription')}
           </CardDescription>
         </CardHeader>
         <CardContent>
