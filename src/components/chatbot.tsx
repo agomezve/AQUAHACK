@@ -31,7 +31,7 @@ export function Chatbot() {
         id: 'start',
         role: 'bot',
         content:
-          'Welcome to AquaHack. Please describe the water issue you are facing. You can use text or voice.',
+          'Welcome to AquaHack. Please describe the water issue you are facing, including the location and severity. You can use text or voice.',
       },
     ]);
   }, []);
@@ -57,6 +57,16 @@ export function Chatbot() {
 
     try {
       const result = await reportIssueViaChatbot({ issueDescription: input });
+
+      if (result.issueType === 'Unknown' || result.severity === 'Unknown' || result.location === 'Unknown') {
+        const clarificationMessage: Message = {
+            id: Date.now().toString() + '-clarification',
+            role: 'bot',
+            content: "I couldn't fully understand the issue. Please provide a more detailed description including the location, type of contamination you observe, and how severe it seems.",
+        };
+        setMessages((prev) => prev.filter((m) => m.id !== 'loading').concat(clarificationMessage));
+        return;
+      }
 
       const botResponseContent = (
         <div className="space-y-2">

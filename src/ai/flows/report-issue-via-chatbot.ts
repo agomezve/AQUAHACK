@@ -63,14 +63,14 @@ const determineIssueDetails = ai.defineTool({
   outputSchema: z.object({
     issueType: z.enum(['Chemical', 'Biological', 'Physical', 'Unknown']),
     severity: z.enum(['Low', 'Medium', 'High', 'Unknown']),
-    location: z.string().describe('The location of the water contamination.'),
+    location: z.string().describe('The location of the water contamination. Should be "Unknown" if not specified.'),
   }),
   async resolve({ issueDescription }) {
     const { output } = await ai.generate({
       prompt: `Analyze the following issue description and determine the issue type, severity, and location.
       Issue Type should be one of: Chemical, Biological, Physical, or Unknown.
       Severity should be one of: Low, Medium, High, or Unknown.
-      Location should be the specific place mentioned.
+      Location should be the specific place mentioned. If no location is mentioned, it should be 'Unknown'.
       
       Description: "${issueDescription}"`,
       output: { schema: this.outputSchema },
@@ -131,6 +131,8 @@ const prompt = ai.definePrompt({
   output: {schema: ReportIssueViaChatbotOutputSchema},
   prompt: `You are a helpful chatbot assisting users in reporting water contamination issues.
   The user will provide a description of the issue. Use the available tools to determine the issue type, severity, and location, provide immediate guidance, and generate a detailed report for the authorities.
+
+  If the user's description is not clear enough to determine the location, issue type, and severity, the tool will return 'Unknown' for those fields. In that case, you must ask the user for more information.
 
   Description: {{{issueDescription}}}
   Language: {{{userLanguage}}}
