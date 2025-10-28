@@ -77,11 +77,11 @@ export default function DashboardPage() {
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20" />
-          <div className="absolute flex h-full flex-col justify-end p-6 md:p-8">
-            <h1 className="text-3xl font-bold text-white md:text-4xl">
+          <div className="absolute flex h-full flex-col justify-end p-4 md:p-8">
+            <h1 className="text-2xl font-bold text-white md:text-4xl">
               {t('missionTitle')}
             </h1>
-            <p className="mt-2 max-w-2xl text-lg text-gray-200">
+            <p className="mt-2 max-w-2xl text-base text-gray-200 md:text-lg">
               {t('missionDescription')}
             </p>
           </div>
