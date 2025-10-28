@@ -13,7 +13,8 @@ import { useTranslations } from '@/hooks/use-translations';
 import { useMemo } from 'react';
 
 export default function ResourcesPage() {
-  const heroImage = PlaceHolderImages[0];
+  const heroImage = PlaceHolderImages.find(p => p.id === 'resource-water-testing');
+  const boilingWaterImage = PlaceHolderImages.find(p => p.id === 'resource-boiling-water');
   const { t } = useTranslations();
 
   const resources = useMemo(() => [
@@ -44,6 +45,7 @@ export default function ResourcesPage() {
         id: 'treat-1',
         question: t('res-2-method-1-q'),
         answer: t('res-2-method-1-a'),
+        image: boilingWaterImage,
     },
     {
         id: 'treat-2',
@@ -55,7 +57,7 @@ export default function ResourcesPage() {
         question: t('res-2-method-3-q'),
         answer: t('res-2-method-3-a'),
     },
-  ], [t]);
+  ], [t, boilingWaterImage]);
 
   return (
     <div className="container mx-auto max-w-4xl py-8">
@@ -97,7 +99,18 @@ export default function ResourcesPage() {
                             <AccordionTrigger className="font-semibold text-foreground/80">
                               {method.question}
                             </AccordionTrigger>
-                            <AccordionContent className="whitespace-pre-line text-muted-foreground">
+                            <AccordionContent className="space-y-4 whitespace-pre-line text-muted-foreground">
+                              {method.image && (
+                                <div className="relative my-4 h-48 w-full overflow-hidden rounded-md">
+                                    <Image 
+                                        src={method.image.imageUrl}
+                                        alt={method.image.description}
+                                        fill
+                                        className="object-cover"
+                                        data-ai-hint={method.image.imageHint}
+                                    />
+                                </div>
+                              )}
                               {method.answer}
                             </AccordionContent>
                           </AccordionItem>
