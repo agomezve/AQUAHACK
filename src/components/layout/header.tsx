@@ -17,7 +17,8 @@ export function Header() {
   const { t, setLanguage, language } = useTranslations();
 
   const titles: Record<string, string> = {
-    '/': t('aiChatReport'),
+    '/': t('dashboard'),
+    '/report-issue': t('aiChatReport'),
     '/map': t('contaminationMap'),
     '/potable-water': t('potableWaterMap'),
     '/resources': t('educationalResources'),

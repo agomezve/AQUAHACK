@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Map, MessageCircle, Shield, Droplet } from 'lucide-react';
+import { BookOpen, Map, MessageCircle, Shield, Droplet, Home } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -27,6 +27,11 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
   const menuItems = [
     {
       href: '/',
+      label: t('home'),
+      icon: Home,
+    },
+    {
+      href: '/report-issue',
       label: t('reportIssue'),
       icon: MessageCircle,
     },
