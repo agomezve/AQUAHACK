@@ -65,9 +65,9 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
             <Image 
               src="https://i.imgur.com/rASmN1U.png"
               alt="AquaHack Logo"
-              width={24}
-              height={24}
-              className="size-6"
+              width={32}
+              height={32}
+              className="size-8"
             />
             <span className="text-lg font-semibold text-sidebar-foreground">AquaHack</span>
           </Link>
