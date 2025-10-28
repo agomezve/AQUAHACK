@@ -1,5 +1,3 @@
-// This file is machine-generated - edit with care!
-
 'use server';
 
 /**
@@ -10,8 +8,7 @@
  * - ReportIssueViaChatbotOutput - The return type for the reportIssueViaChatbot function.
  */
 
-import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
+import { z } from 'genkit';
 
 const ReportIssueViaChatbotInputSchema = z.object({
   issueDescription: z
@@ -46,105 +43,47 @@ export type ReportIssueViaChatbotOutput = z.infer<
 export async function reportIssueViaChatbot(
   input: ReportIssueViaChatbotInput
 ): Promise<ReportIssueViaChatbotOutput> {
-  return reportIssueViaChatbotFlow(input);
-}
+  const flowiseApiUrl = process.env.NEXT_PUBLIC_FLOWISE_API_URL;
 
-const determineIssueDetails = ai.defineTool({
-  name: 'determineIssueDetails',
-  description:
-    'Determine the issue type, severity, and location of the water contamination issue from the user description.',
-  inputSchema: z.object({
-    issueDescription: z
-      .string()
-      .describe(
-        'A description of the water contamination issue, provided by the user.'
-      ),
-  }),
-  outputSchema: z.object({
-    issueType: z.enum(['Chemical', 'Biological', 'Physical', 'Unknown']),
-    severity: z.enum(['Low', 'Medium', 'High', 'Unknown']),
-    location: z.string().describe('The location of the water contamination. Should be "Unknown" if not specified.'),
-  }),
-  async resolve({ issueDescription }) {
-    const { output } = await ai.generate({
-      prompt: `Analyze the following issue description and determine the issue type, severity, and location.
-      Issue Type should be one of: Chemical, Biological, Physical, or Unknown.
-      Severity should be one of: Low, Medium, High, or Unknown.
-      Location should be the specific place mentioned. If no location is mentioned, it should be 'Unknown'.
-      
-      Description: "${issueDescription}"`,
-      output: { schema: this.outputSchema },
-    });
-    return output!;
-  },
-});
-
-const provideGuidance = ai.defineTool({
-  name: 'provideGuidance',
-  description:
-    'Provides immediate guidance to the user based on the issue details.',
-  inputSchema: z.object({
-    issueType: z.string().describe('The type of water contamination issue.'),
-    severity: z.string().describe('The severity of the water contamination.'),
-  }),
-  outputSchema: z.string().describe('Immediate guidance for the user.'),
-  async resolve({ issueType, severity }) {
-    const { text } = await ai.generate({
-      prompt: `Based on a ${severity} severity ${issueType} water contamination issue, provide immediate, concise guidance for the user.`,
-    });
-    return text;
-  },
-});
-
-const generateReport = ai.defineTool({
-  name: 'generateReport',
-  description:
-    'Generates a detailed report of the water contamination issue for the authorities.',
-  inputSchema: z.object({
-    issueDescription: z
-      .string()
-      .describe(
-        'A description of the water contamination issue, provided by the user.'
-      ),
-    issueType: z.string().describe('The type of water contamination issue.'),
-    severity: z.string().describe('The severity of the water contamination.'),
-    location: z.string().describe('The location of the water contamination.'),
-  }),
-  outputSchema: z.string().describe('A detailed report of the issue.'),
-  async resolve({ issueDescription, issueType, severity, location }) {
-     const { text } = await ai.generate({
-      prompt: `Generate a formal report for authorities about a water contamination issue. 
-      The report should be based on the following details:
-      - Location: ${location}
-      - Severity: ${severity}
-      - Type: ${issueType}
-      - Original Description: "${issueDescription}"`,
-    });
-    return text;
-  },
-});
-
-const reportIssueViaChatbotFlow = ai.defineFlow(
-  {
-    name: 'reportIssueViaChatbotFlow',
-    inputSchema: ReportIssueViaChatbotInputSchema,
-    outputSchema: ReportIssueViaChatbotOutputSchema,
-  },
-  async (input) => {
-    const { output } = await ai.generate({
-      prompt: `You are a helpful chatbot assisting users in reporting water contamination issues.
-The user will provide a description of the issue. Use the available tools to determine the issue type, severity, and location, provide immediate guidance, and generate a detailed report for the authorities.
-
-If the user's description is not clear enough to determine the location, issue type, and severity, the tool will return 'Unknown' for those fields. In that case, you must ask the user for more information.
-
-Description: ${input.issueDescription}
-Language: ${input.userLanguage}
-`,
-      tools: [determineIssueDetails, provideGuidance, generateReport],
-      output: {
-        schema: ReportIssueViaChatbotOutputSchema,
-      },
-    });
-    return output!;
+  if (!flowiseApiUrl) {
+    throw new Error('Flowise API URL is not configured. Please set NEXT_PUBLIC_FLOWISE_API_URL in your .env file.');
   }
-);
+
+  try {
+    const response = await fetch(flowiseApiUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        // This assumes Flowise expects a question field. Adjust if necessary.
+        question: input.issueDescription,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Flowise API returned an error: ${response.statusText}`);
+    }
+
+    const result = await response.json();
+    
+    // We are assuming the response from Flowise can be parsed into a JSON object
+    // that may be a stringified JSON.
+    const output = typeof result === 'string' ? JSON.parse(result) : result;
+
+
+    // Validate the output against the schema
+    return ReportIssueViaChatbotOutputSchema.parse(output);
+
+  } catch (error) {
+    console.error('Error calling Flowise API:', error);
+    // In case of error, return a result that can be handled by the frontend
+    return {
+        issueType: 'Unknown',
+        severity: 'Unknown',
+        location: 'Unknown',
+        guidance: 'An error occurred while trying to connect to the chatbot service. Please check the configuration.',
+        report: 'Error connecting to chatbot service.',
+    }
+  }
+}
