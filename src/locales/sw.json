@@ -59,5 +59,11 @@
   "filterByPriority": "Chuja kwa kipaumbele...",
   "allPriorities": "Vipaumbele Vyote",
   "pickADate": "Chagua tarehe",
-  "clearFilters": "Futa Vichujio"
+  "clearFilters": "Futa Vichujio",
+  "report_desc_1": "Mkono mkuu wa pampu ya kisima umevunjika. Jamii nzima haina upatikanaji wa maji safi.",
+  "report_desc_2": "Watoto kadhaa wanaripoti kuhara na kutapika vikali baada ya kunywa maji kutoka kwenye kisima cha chemchemi karibu na soko.",
+  "report_desc_3": "Maji kutoka kwenye bomba la umma yana rangi ya kahawia na matope, huenda kutokana na mvua kubwa. Yanaziba vichungi.",
+  "report_desc_4": "Harufu kali ya kemikali au maji taka inatoka kwenye maji ya kisima. Watu wanakataa kuyatumia.",
+  "report_desc_5": "Mnyama mdogo, pengine panya, amepatikana akielea kwenye kisima wazi asubuhi ya leo. Maji yamechafuliwa.",
+  "report_desc_6": "Pampu haijavunjika, lakini inavuja sana kwenye msingi na shinikizo la maji ni dogo sana. Inachukua dakika 10 kujaza dumu moja."
 }

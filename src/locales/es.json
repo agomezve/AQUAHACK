@@ -59,5 +59,11 @@
   "filterByPriority": "Filtrar por prioridad...",
   "allPriorities": "Todas las prioridades",
   "pickADate": "Elige una fecha",
-  "clearFilters": "Limpiar Filtros"
+  "clearFilters": "Limpiar Filtros",
+  "report_desc_1": "La manija de la bomba principal del pozo se ha roto. Toda la comunidad no tiene acceso a agua limpia.",
+  "report_desc_2": "Varios niños reportan diarrea y vómitos severos después de beber del pozo de manantial cerca del mercado.",
+  "report_desc_3": "El agua del grifo público está muy marrón y fangosa, probablemente debido a las fuertes lluvias. Está obstruyendo los filtros.",
+  "report_desc_4": "Un fuerte olor a químicos o aguas residuales proviene del agua del pozo. La gente se niega a usarla.",
+  "report_desc_5": "Se encontró un animal pequeño, posiblemente una rata, flotando en el pozo abierto esta mañana. El agua está contaminada.",
+  "report_desc_6": "La bomba no está rota, pero tiene una fuga importante en la base y la presión del agua es muy baja. Tarda 10 minutos en llenar un bidón."
 }

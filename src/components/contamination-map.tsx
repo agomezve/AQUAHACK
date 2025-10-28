@@ -20,7 +20,7 @@ type PriorityColors = {
 }
 
 const priorityColors: PriorityColors = {
-    LOW: { background: '#FBBF24', glyphColor: '#ffffff', borderColor: '#F59E0B' }, // Yellow/Amber
+    LOW: { background: '#FBBF24', glyphColor: '#000000', borderColor: '#F59E0B' }, // Yellow/Amber
     MEDIUM: { background: '#F97316', glyphColor: '#ffffff', borderColor: '#EA580C' }, // Orange
     HIGH: { background: 'hsl(var(--destructive))', glyphColor: 'hsl(var(--destructive-foreground))', borderColor: 'hsl(var(--destructive))' }, // Red
 };
@@ -117,7 +117,7 @@ export function ContaminationMap({ markers }: { markers: MapMarkerData[] }) {
                 </CardHeader>
                 <CardContent className="p-2 text-sm text-muted-foreground space-y-1">
                   <p><strong>{t('problem')}:</strong> {getTranslatedProblem(selectedMarker.problem)}</p>
-                  <p><strong>{t('description')}:</strong> {selectedMarker.description}</p>
+                  <p><strong>{t('description')}:</strong> {t(selectedMarker.description)}</p>
                   <p><strong>{t('date')}:</strong> {selectedMarker.date}</p>
                   <p><strong>{t('status')}:</strong> {getTranslatedStatus(selectedMarker.status)}</p>
                 </CardContent>

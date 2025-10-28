@@ -162,7 +162,7 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
               </div>
               <div>
                 <strong className="font-medium text-foreground">{t('description')}:</strong>
-                <p className="text-muted-foreground">{selectedReport.description}</p>
+                <p className="text-muted-foreground">{t(selectedReport.description)}</p>
               </div>
               <div>
                 <strong className="font-medium text-foreground">{t('priority')}:</strong>

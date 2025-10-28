@@ -59,5 +59,11 @@
   "filterByPriority": "Filter by priority...",
   "allPriorities": "All Priorities",
   "pickADate": "Pick a date",
-  "clearFilters": "Clear Filters"
+  "clearFilters": "Clear Filters",
+  "report_desc_1": "The main borehole pump handle has snapped off. The entire community has no access to clean water.",
+  "report_desc_2": "Multiple children are reporting severe diarrhea and vomiting after drinking from the spring well near the market.",
+  "report_desc_3": "Water from the public tap is very brown and muddy, likely due to heavy rains. It is clogging filters.",
+  "report_desc_4": "A strong chemical or sewage smell is coming from the well water. People are refusing to use it.",
+  "report_desc_5": "A small animal, possibly a rat, was found floating in the open well this morning. The water is contaminated.",
+  "report_desc_6": "The pump is not broken, but it is leaking badly at the base and the water pressure is very low. It takes 10 minutes to fill one jerrycan."
 }
