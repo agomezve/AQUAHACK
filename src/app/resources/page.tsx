@@ -11,6 +11,8 @@ import { Card } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useTranslations } from '@/hooks/use-translations';
 import { useMemo } from 'react';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function ResourcesPage() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'resource-water-testing');
@@ -117,6 +119,13 @@ export default function ResourcesPage() {
                         ))}
                       </Accordion>
                     </>
+                  ) : resource.id === 'res-4' ? (
+                    <div className='space-y-4'>
+                      <p>{resource.answer}</p>
+                      <Button asChild>
+                        <Link href="/potable-water">{t('res-4-cta')}</Link>
+                      </Button>
+                    </div>
                   ) : (
                     resource.answer
                   )}
