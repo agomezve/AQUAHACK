@@ -101,5 +101,6 @@
   "dashboard_resources_cta": "Aprender Más",
   "dashboard_authorities_title": "Panel de Autoridades",
   "dashboard_authorities_desc": "Panel para que las autoridades vean, gestionen y resuelvan los problemas reportados.",
-  "dashboard_authorities_cta": "Acceder al Panel"
+  "dashboard_authorities_cta": "Acceder al Panel",
+  "showFilters": "Mostrar Filtros"
 }
