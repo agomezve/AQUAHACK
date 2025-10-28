@@ -53,5 +53,11 @@
   "problem_sicknessafterdrinking": "Sickness After Drinking",
   "priority_low": "Low",
   "priority_medium": "Medium",
-  "priority_high": "High"
+  "priority_high": "High",
+  "filterByType": "Filter by type...",
+  "allProblemTypes": "All Problem Types",
+  "filterByPriority": "Filter by priority...",
+  "allPriorities": "All Priorities",
+  "pickADate": "Pick a date",
+  "clearFilters": "Clear Filters"
 }

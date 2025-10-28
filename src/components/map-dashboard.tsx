@@ -16,12 +16,14 @@ import { format } from 'date-fns';
 import { Calendar } from './ui/calendar';
 import { mapMarkers, type MapMarkerData } from '@/lib/data';
 import { cn } from '@/lib/utils';
+import { useTranslations } from '@/hooks/use-translations';
 
 export function MapDashboard() {
   const [markers, setMarkers] = React.useState<MapMarkerData[]>(mapMarkers);
   const [date, setDate] = React.useState<Date>();
   const [problem, setProblem] = React.useState('all');
   const [priority, setPriority] = React.useState('all');
+  const { t } = useTranslations();
 
   React.useEffect(() => {
     let filteredMarkers = mapMarkers;
@@ -52,26 +54,26 @@ export function MapDashboard() {
             <div className="grid grid-cols-1 gap-2 rounded-lg border bg-background/80 p-4 shadow-lg backdrop-blur-sm sm:grid-cols-2 md:grid-cols-4">
               <Select value={problem} onValueChange={setProblem}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Filter by type..." />
+                  <SelectValue placeholder={t('filterByType')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Problem Types</SelectItem>
-                  <SelectItem value="BROKEN_PUMP">Broken Pump</SelectItem>
-                  <SelectItem value="TURBID_WATER">Turbid Water</SelectItem>
-                  <SelectItem value="DEAD_ANIMALS">Dead Animals</SelectItem>
-                  <SelectItem value="BAD_SMELL">Bad Smell</SelectItem>
-                  <SelectItem value="SICKNESS_AFTER_DRINKING">Sickness</SelectItem>
+                  <SelectItem value="all">{t('allProblemTypes')}</SelectItem>
+                  <SelectItem value="BROKEN_PUMP">{t('problem_brokenpump')}</SelectItem>
+                  <SelectItem value="TURBID_WATER">{t('problem_turbidwater')}</SelectItem>
+                  <SelectItem value="DEAD_ANIMALS">{t('problem_deadanimals')}</SelectItem>
+                  <SelectItem value="BAD_SMELL">{t('problem_badsmell')}</SelectItem>
+                  <SelectItem value="SICKNESS_AFTER_DRINKING">{t('problem_sicknessafterdrinking')}</SelectItem>
                 </SelectContent>
               </Select>
               <Select value={priority} onValueChange={setPriority}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Filter by priority..." />
+                  <SelectValue placeholder={t('filterByPriority')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Priorities</SelectItem>
-                  <SelectItem value="LOW">Low</SelectItem>
-                  <SelectItem value="MEDIUM">Medium</SelectItem>
-                  <SelectItem value="HIGH">High</SelectItem>
+                  <SelectItem value="all">{t('allPriorities')}</SelectItem>
+                  <SelectItem value="LOW">{t('priority_low')}</SelectItem>
+                  <SelectItem value="MEDIUM">{t('priority_medium')}</SelectItem>
+                  <SelectItem value="HIGH">{t('priority_high')}</SelectItem>
                 </SelectContent>
               </Select>
               <Popover>
@@ -84,7 +86,7 @@ export function MapDashboard() {
                     )}
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
-                    {date ? format(date, 'PPP') : <span>Pick a date</span>}
+                    {date ? format(date, 'PPP') : <span>{t('pickADate')}</span>}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0">
@@ -101,7 +103,7 @@ export function MapDashboard() {
                   setProblem('all');
                   setPriority('all');
               }}>
-                Clear Filters
+                {t('clearFilters')}
               </Button>
             </div>
         </div>

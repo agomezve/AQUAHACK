@@ -53,5 +53,11 @@
   "problem_sicknessafterdrinking": "Enfermedad por Beber",
   "priority_low": "Baja",
   "priority_medium": "Media",
-  "priority_high": "Alta"
+  "priority_high": "Alta",
+  "filterByType": "Filtrar por tipo...",
+  "allProblemTypes": "Todos los tipos de problemas",
+  "filterByPriority": "Filtrar por prioridad...",
+  "allPriorities": "Todas las prioridades",
+  "pickADate": "Elige una fecha",
+  "clearFilters": "Limpiar Filtros"
 }

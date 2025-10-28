@@ -53,5 +53,11 @@
   "problem_sicknessafterdrinking": "Ugonjwa Baada ya Kunywa",
   "priority_low": "Chini",
   "priority_medium": "Kati",
-  "priority_high": "Juu"
+  "priority_high": "Juu",
+  "filterByType": "Chuja kwa aina...",
+  "allProblemTypes": "Aina zote za Matatizo",
+  "filterByPriority": "Chuja kwa kipaumbele...",
+  "allPriorities": "Vipaumbele Vyote",
+  "pickADate": "Chagua tarehe",
+  "clearFilters": "Futa Vichujio"
 }
