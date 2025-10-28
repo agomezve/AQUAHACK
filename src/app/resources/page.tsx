@@ -1,6 +1,5 @@
 'use client';
 
-import { resources as defaultResources } from '@/lib/data';
 import {
   Accordion,
   AccordionContent,
@@ -70,7 +69,7 @@ export default function ResourcesPage() {
                 <AccordionTrigger className="text-left font-medium">
                   {resource.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
+                <AccordionContent className="whitespace-pre-line text-muted-foreground">
                   {resource.answer}
                 </AccordionContent>
               </AccordionItem>
