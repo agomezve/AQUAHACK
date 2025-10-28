@@ -5,7 +5,7 @@
   "contaminationMap": "Mapa de Contaminación",
   "educationalResources": "Recursos Educativos",
   "authoritiesPanel": "Panel de Autoridades",
-  "dashboard": "Panel",
+  "dashboard": "Inicio",
   "reportIssue": "Reportar Problema",
   "resources": "Recursos",
   "welcomeMessage": "Bienvenido a AquaHack. Por favor, describe el problema de agua que enfrentas, incluyendo la ubicación y la gravedad. Puedes usar texto o voz.",
@@ -120,5 +120,3 @@
   "dashboard_authorities_cta": "Acceder al Panel",
   "showFilters": "Mostrar Filtros"
 }
-
-    
