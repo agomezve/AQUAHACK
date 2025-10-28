@@ -71,6 +71,118 @@ export const reports: Report[] = [
     date: '2024-07-23',
     status: 'Received',
   },
+  {
+    id: 'REP-007',
+    location: 'Lira',
+    issueType: 'Chemical',
+    severity: 'High',
+    date: '2024-07-24',
+    status: 'Received',
+  },
+  {
+    id: 'REP-008',
+    location: 'Masaka',
+    issueType: 'Biological',
+    severity: 'Medium',
+    date: '2024-07-25',
+    status: 'In Progress',
+  },
+  {
+    id: 'REP-009',
+    location: 'Kasese',
+    issueType: 'Physical',
+    severity: 'Low',
+    date: '2024-07-26',
+    status: 'Resolved',
+  },
+  {
+    id: 'REP-010',
+    location: 'Soroti',
+    issueType: 'Chemical',
+    severity: 'Medium',
+    date: '2024-07-27',
+    status: 'Received',
+  },
+  {
+    id: 'REP-011',
+    location: 'Arua',
+    issueType: 'Biological',
+    severity: 'High',
+    date: '2024-07-28',
+    status: 'In Progress',
+  },
+  {
+    id: 'REP-012',
+    location: 'Mbale',
+    issueType: 'Physical',
+    severity: 'Low',
+    date: '2024-07-29',
+    status: 'Resolved',
+  },
+  {
+    id: 'REP-013',
+    location: 'Hoima',
+    issueType: 'Chemical',
+    severity: 'High',
+    date: '2024-07-30',
+    status: 'Received',
+  },
+  {
+    id: 'REP-014',
+    location: 'Masindi',
+    issueType: 'Biological',
+    severity: 'Medium',
+    date: '2024-07-31',
+    status: 'In Progress',
+  },
+  {
+    id: 'REP-015',
+    location: 'Nebbi',
+    issueType: 'Physical',
+    severity: 'Low',
+    date: '2024-08-01',
+    status: 'Resolved',
+  },
+  {
+    id: 'REP-016',
+    location: 'Iganga',
+    issueType: 'Chemical',
+    severity: 'Medium',
+    date: '2024-08-02',
+    status: 'Received',
+  },
+  {
+    id: 'REP-017',
+    location: 'Kabale',
+    issueType: 'Biological',
+    severity: 'High',
+    date: '2024-08-03',
+    status: 'In Progress',
+  },
+  {
+    id: 'REP-018',
+    location: 'Busia',
+    issueType: 'Physical',
+    severity: 'Low',
+    date: '2024-08-04',
+    status: 'Resolved',
+  },
+  {
+    id: 'REP-019',
+    location: 'Tororo',
+    issueType: 'Chemical',
+    severity: 'High',
+    date: '2024-08-05',
+    status: 'Received',
+  },
+  {
+    id: 'REP-020',
+    location: 'Paidha',
+    issueType: 'Biological',
+    severity: 'Medium',
+    date: '2024-08-06',
+    status: 'In Progress',
+  },
 ];
 
 // Note: The content of resources is now managed in en.json and es.json
@@ -146,5 +258,117 @@ export const mapMarkers: MapMarkerData[] = [
         severity: 'Low',
         date: '2024-07-23',
         status: 'Received',
+    },
+    {
+      id: 'MARK-007',
+      position: { lat: 2.237, lng: 32.899 }, // Lira
+      issueType: 'Chemical',
+      severity: 'High',
+      date: '2024-07-24',
+      status: 'Received',
+    },
+    {
+      id: 'MARK-008',
+      position: { lat: -0.339, lng: 31.734 }, // Masaka
+      issueType: 'Biological',
+      severity: 'Medium',
+      date: '2024-07-25',
+      status: 'In Progress',
+    },
+    {
+      id: 'MARK-009',
+      position: { lat: 0.186, lng: 30.03 }, // Kasese
+      issueType: 'Physical',
+      severity: 'Low',
+      date: '2024-07-26',
+      status: 'Resolved',
+    },
+    {
+      id: 'MARK-010',
+      position: { lat: 1.715, lng: 33.611 }, // Soroti
+      issueType: 'Chemical',
+      severity: 'Medium',
+      date: '2024-07-27',
+      status: 'Received',
+    },
+    {
+      id: 'MARK-011',
+      position: { lat: 3.021, lng: 30.911 }, // Arua
+      issueType: 'Biological',
+      severity: 'High',
+      date: '2024-07-28',
+      status: 'In Progress',
+    },
+    {
+      id: 'MARK-012',
+      position: { lat: 1.071, lng: 34.175 }, // Mbale
+      issueType: 'Physical',
+      severity: 'Low',
+      date: '2024-07-29',
+      status: 'Resolved',
+    },
+    {
+      id: 'MARK-013',
+      position: { lat: 1.428, lng: 31.355 }, // Hoima
+      issueType: 'Chemical',
+      severity: 'High',
+      date: '2024-07-30',
+      status: 'Received',
+    },
+    {
+      id: 'MARK-014',
+      position: { lat: 1.673, lng: 31.794 }, // Masindi
+      issueType: 'Biological',
+      severity: 'Medium',
+      date: '2024-07-31',
+      status: 'In Progress',
+    },
+    {
+      id: 'MARK-015',
+      position: { lat: 2.458, lng: 31.088 }, // Nebbi
+      issueType: 'Physical',
+      severity: 'Low',
+      date: '2024-08-01',
+      status: 'Resolved',
+    },
+    {
+      id: 'MARK-016',
+      position: { lat: 0.612, lng: 33.485 }, // Iganga
+      issueType: 'Chemical',
+      severity: 'Medium',
+      date: '2024-08-02',
+      status: 'Received',
+    },
+    {
+      id: 'MARK-017',
+      position: { lat: -1.25, lng: 29.989 }, // Kabale
+      issueType: 'Biological',
+      severity: 'High',
+      date: '2024-08-03',
+      status: 'In Progress',
+    },
+    {
+      id: 'MARK-018',
+      position: { lat: 0.465, lng: 34.093 }, // Busia
+      issueType: 'Physical',
+      severity: 'Low',
+      date: '2024-08-04',
+      status: 'Resolved',
+    },
+    {
+      id: 'MARK-019',
+      position: { lat: 0.692, lng: 34.18 }, // Tororo
+      issueType: 'Chemical',
+      severity: 'High',
+      date: '2024-08-05',
+      status: 'Received',
+    },
+    {
+      id: 'MARK-020',
+      position: { lat: 2.417, lng: 30.983 }, // Paidha
+      issueType: 'Biological',
+      severity: 'Medium',
+      date: '2024-08-06',
+      status: 'In Progress',
     },
 ];
