@@ -124,29 +124,27 @@ const generateReport = ai.defineTool({
   },
 });
 
-const prompt = ai.definePrompt({
-  name: 'reportIssueViaChatbotPrompt',
-  tools: [determineIssueDetails, provideGuidance, generateReport],
-  input: {schema: ReportIssueViaChatbotInputSchema},
-  output: {schema: ReportIssueViaChatbotOutputSchema},
-  prompt: `You are a helpful chatbot assisting users in reporting water contamination issues.
-  The user will provide a description of the issue. Use the available tools to determine the issue type, severity, and location, provide immediate guidance, and generate a detailed report for the authorities.
-
-  If the user's description is not clear enough to determine the location, issue type, and severity, the tool will return 'Unknown' for those fields. In that case, you must ask the user for more information.
-
-  Description: {{{issueDescription}}}
-  Language: {{{userLanguage}}}
-  `,
-});
-
 const reportIssueViaChatbotFlow = ai.defineFlow(
   {
     name: 'reportIssueViaChatbotFlow',
     inputSchema: ReportIssueViaChatbotInputSchema,
     outputSchema: ReportIssueViaChatbotOutputSchema,
   },
-  async input => {
-    const {output} = await prompt(input);
+  async (input) => {
+    const { output } = await ai.generate({
+      prompt: `You are a helpful chatbot assisting users in reporting water contamination issues.
+The user will provide a description of the issue. Use the available tools to determine the issue type, severity, and location, provide immediate guidance, and generate a detailed report for the authorities.
+
+If the user's description is not clear enough to determine the location, issue type, and severity, the tool will return 'Unknown' for those fields. In that case, you must ask the user for more information.
+
+Description: ${input.issueDescription}
+Language: ${input.userLanguage}
+`,
+      tools: [determineIssueDetails, provideGuidance, generateReport],
+      output: {
+        schema: ReportIssueViaChatbotOutputSchema,
+      },
+    });
     return output!;
   }
 );
