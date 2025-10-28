@@ -17,6 +17,7 @@ import Link from 'next/link';
 export default function ResourcesPage() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'resource-water-testing');
   const boilingWaterImage = PlaceHolderImages.find(p => p.id === 'resource-boiling-water');
+  const waterFilterImage = PlaceHolderImages.find(p => p.id === 'resource-water-filter');
   const { t } = useTranslations();
 
   const resources = useMemo(() => [
@@ -58,8 +59,9 @@ export default function ResourcesPage() {
         id: 'treat-3',
         question: t('res-2-method-3-q'),
         answer: t('res-2-method-3-a'),
+        image: waterFilterImage,
     },
-  ], [t, boilingWaterImage]);
+  ], [t, boilingWaterImage, waterFilterImage]);
 
   return (
     <div className="container mx-auto max-w-4xl py-8">

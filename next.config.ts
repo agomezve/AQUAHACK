@@ -33,6 +33,12 @@ const nextConfig: NextConfig = {
         hostname: 'static.ecestaticos.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cristinaalcalammk.wordpress.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
