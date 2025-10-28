@@ -73,7 +73,7 @@ export default function DashboardPage() {
           height={180}
           className='p-4'
         />
-        <div className="relative h-56 w-full">
+        <div className="relative h-80 w-full">
           {heroImage && (
             <Image
               src={heroImage.imageUrl}
