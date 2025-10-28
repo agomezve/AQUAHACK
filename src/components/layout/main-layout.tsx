@@ -14,10 +14,10 @@ import {
   SidebarMenuButton,
   SidebarInset,
 } from '@/components/ui/sidebar';
-import { Logo } from '@/components/icons/logo';
 import { cn } from '@/lib/utils';
 import { Header } from './header';
 import { useTranslations } from '@/hooks/use-translations';
+import Image from 'next/image';
 
 
 export function MainLayout({ children }: { children: React.ReactNode }) {
@@ -62,7 +62,13 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
       <Sidebar>
         <SidebarHeader>
           <Link href="/" className="flex items-center gap-2 text-sidebar-foreground">
-            <Logo className="size-6 text-sidebar-primary" />
+            <Image 
+              src="https://lh3.googleusercontent.com/gg-dl/ABS2GSlci7w1lFPPDLS3o92o7qhj5pIQJ-TRxA9p76rbofbj9dldjq49U3LBi9wQWAXlip9icjT5BXoQQrLumBwEh1PPHlq0xqU7AwupY1b_HenGE6mxJFeBQKKvE_Eo_TiToDGHt4DNdiSv6NO8lHfKpltm2YGfs6FqjwCrERfobEc0oOKF8g=s1024-rj"
+              alt="AquaHack Logo"
+              width={24}
+              height={24}
+              className="size-6"
+            />
             <span className="text-lg font-semibold text-sidebar-foreground">AquaHack</span>
           </Link>
         </SidebarHeader>
