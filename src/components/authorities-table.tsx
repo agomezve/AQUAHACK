@@ -62,6 +62,19 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
     }
   };
 
+  const getTranslatedStatus = (status: Report['status']) => {
+    switch (status) {
+      case 'OPEN':
+        return t('received');
+      case 'In Progress':
+        return t('inProgress');
+      case 'Resolved':
+        return t('resolved');
+      default:
+        return status;
+    }
+  };
+
   return (
     <>
       <div className="rounded-md border">
@@ -158,7 +171,7 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
               </div>
               <div>
                 <strong className="font-medium text-foreground">Status:</strong>
-                <p className="text-muted-foreground">{selectedReport.status}</p>
+                <p className="text-muted-foreground">{getTranslatedStatus(selectedReport.status)}</p>
               </div>
             </div>
           )}
