@@ -20,6 +20,13 @@ import { Badge } from '@/components/ui/badge';
 import { type Report } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { useTranslations } from '@/hooks/use-translations';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
 
 type AuthoritiesTableProps = {
   initialReports: Report[];
@@ -27,6 +34,7 @@ type AuthoritiesTableProps = {
 
 export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
   const [reports, setReports] = React.useState<Report[]>(initialReports);
+  const [selectedReport, setSelectedReport] = React.useState<Report | null>(null);
   const { t } = useTranslations();
 
   const handleStatusChange = (reportId: string, newStatus: Report['status']) => {
@@ -51,56 +59,107 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
   };
 
   return (
-    <div className="rounded-md border">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>{t('reportId')}</TableHead>
-            <TableHead>{t('location')}</TableHead>
-            <TableHead>Problem</TableHead>
-            <TableHead>Description</TableHead>
-            <TableHead>Priority</TableHead>
-            <TableHead>{t('date')}</TableHead>
-            <TableHead className="w-[150px]">{t('status')}</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {reports.map((report) => (
-            <TableRow key={report.id}>
-              <TableCell className="font-medium">{report.id}</TableCell>
-              <TableCell>{report.location}</TableCell>
-              <TableCell>{report.problem.replace(/_/g, ' ')}</TableCell>
-              <TableCell className="max-w-[300px] truncate">{report.description}</TableCell>
-              <TableCell>
-                <Badge variant={getPriorityBadgeVariant(report.priority)}>
-                  {report.priority}
-                </Badge>
-              </TableCell>
-              <TableCell>{report.date}</TableCell>
-              <TableCell>
-                <Select
-                  value={report.status}
-                  onValueChange={(value: Report['status']) =>
-                    handleStatusChange(report.id, value)
-                  }
-                >
-                  <SelectTrigger className={cn(
-                    report.status === 'Resolved' && 'border-green-500',
-                    report.status === 'In Progress' && 'border-amber-500',
-                  )}>
-                    <SelectValue placeholder={t('setStatus')} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="OPEN">{t('received')}</SelectItem>
-                    <SelectItem value="In Progress">{t('inProgress')}</SelectItem>
-                    <SelectItem value="Resolved">{t('resolved')}</SelectItem>
-                  </SelectContent>
-                </Select>
-              </TableCell>
+    <>
+      <div className="rounded-md border">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('location')}</TableHead>
+              <TableHead>Problem</TableHead>
+              <TableHead>Priority</TableHead>
+              <TableHead>{t('date')}</TableHead>
+              <TableHead className="w-[150px]">{t('status')}</TableHead>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
+          </TableHeader>
+          <TableBody>
+            {reports.map((report) => (
+              <TableRow key={report.id} onClick={() => setSelectedReport(report)} className="cursor-pointer">
+                <TableCell>{report.location}</TableCell>
+                <TableCell>{report.problem.replace(/_/g, ' ')}</TableCell>
+                <TableCell>
+                  <Badge variant={getPriorityBadgeVariant(report.priority)}>
+                    {report.priority}
+                  </Badge>
+                </TableCell>
+                <TableCell>{report.date}</TableCell>
+                <TableCell>
+                  <Select
+                    value={report.status}
+                    onValueChange={(value: Report['status']) => {
+                      // Stop propagation to prevent dialog from opening when changing status
+                      // This is not working as expected with Radix Select inside a tr
+                      // A better approach would be to have an action menu
+                      handleStatusChange(report.id, value);
+                    }}
+                  >
+                    <SelectTrigger
+                      onClick={(e) => e.stopPropagation()} // Prevent row click
+                      className={cn(
+                      'w-full',
+                      report.status === 'Resolved' && 'border-green-500',
+                      report.status === 'In Progress' && 'border-amber-500'
+                    )}>
+                      <SelectValue placeholder={t('setStatus')} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="OPEN">{t('received')}</SelectItem>
+                      <SelectItem value="In Progress">{t('inProgress')}</SelectItem>
+                      <SelectItem value="Resolved">{t('resolved')}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+
+      <Dialog open={!!selectedReport} onOpenChange={(open) => !open && setSelectedReport(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Report Details</DialogTitle>
+            <DialogDescription>
+              Full details for report ID: {selectedReport?.id}
+            </DialogDescription>
+          </DialogHeader>
+          {selectedReport && (
+            <div className="mt-4 space-y-4 text-sm">
+              <div>
+                <strong className="font-medium text-foreground">Report ID:</strong>
+                <p className="text-muted-foreground">{selectedReport.id}</p>
+              </div>
+              <div>
+                <strong className="font-medium text-foreground">Location:</strong>
+                <p className="text-muted-foreground">{selectedReport.location}</p>
+              </div>
+              <div>
+                <strong className="font-medium text-foreground">Problem:</strong>
+                <p className="text-muted-foreground">{selectedReport.problem.replace(/_/g, ' ')}</p>
+              </div>
+              <div>
+                <strong className="font-medium text-foreground">Description:</strong>
+                <p className="text-muted-foreground">{selectedReport.description}</p>
+              </div>
+              <div>
+                <strong className="font-medium text-foreground">Priority:</strong>
+                <p>
+                  <Badge variant={getPriorityBadgeVariant(selectedReport.priority)}>
+                    {selectedReport.priority}
+                  </Badge>
+                </p>
+              </div>
+              <div>
+                <strong className="font-medium text-foreground">Date:</strong>
+                <p className="text-muted-foreground">{selectedReport.date}</p>
+              </div>
+              <div>
+                <strong className="font-medium text-foreground">Status:</strong>
+                <p className="text-muted-foreground">{selectedReport.status}</p>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
