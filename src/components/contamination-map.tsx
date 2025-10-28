@@ -11,6 +11,7 @@ import { type MapMarkerData } from '@/lib/data';
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from './ui/card';
 import { Badge } from './ui/badge';
+import { useTranslations } from '@/hooks/use-translations';
 
 const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
@@ -26,6 +27,7 @@ const priorityColors: PriorityColors = {
 
 export function ContaminationMap({ markers }: { markers: MapMarkerData[] }) {
   const [selectedMarkerId, setSelectedMarkerId] = useState<string | null>(null);
+  const { t } = useTranslations();
 
   if (!API_KEY) {
     return (
@@ -46,6 +48,29 @@ export function ContaminationMap({ markers }: { markers: MapMarkerData[] }) {
     lat: 1.3733,
     lng: 32.2903,
   };
+
+  const getTranslatedStatus = (status: MapMarkerData['status']) => {
+    switch (status) {
+      case 'OPEN':
+        return t('received');
+      case 'In Progress':
+        return t('inProgress');
+      case 'Resolved':
+        return t('resolved');
+      default:
+        return status;
+    }
+  };
+
+  const getTranslatedProblem = (problem: MapMarkerData['problem']) => {
+    const key = `problem_${problem.toLowerCase().replace(/_/g, '')}`;
+    return t(key);
+  }
+
+  const getTranslatedPriority = (priority: MapMarkerData['priority']) => {
+    const key = `priority_${priority.toLowerCase()}`;
+    return t(key);
+  }
 
   return (
     <APIProvider apiKey={API_KEY}>
@@ -82,19 +107,19 @@ export function ContaminationMap({ markers }: { markers: MapMarkerData[] }) {
               <Card className="border-none shadow-none max-w-xs">
                 <CardHeader className="p-2">
                   <CardTitle className="flex items-center justify-between text-base">
-                    Incident Report
+                    {t('incidentReport')}
                     <Badge variant={selectedMarker.status === 'Resolved' ? 'secondary' : 'default'} className={
                       selectedMarker.priority === 'HIGH' ? 'bg-destructive text-destructive-foreground' : ''
                     }>
-                      {selectedMarker.priority}
+                      {getTranslatedPriority(selectedMarker.priority)}
                     </Badge>
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="p-2 text-sm text-muted-foreground space-y-1">
-                  <p><strong>Problem:</strong> {selectedMarker.problem.replace(/_/g, ' ')}</p>
-                  <p><strong>Description:</strong> {selectedMarker.description}</p>
-                  <p><strong>Date:</strong> {selectedMarker.date}</p>
-                  <p><strong>Status:</strong> {selectedMarker.status}</p>
+                  <p><strong>{t('problem')}:</strong> {getTranslatedProblem(selectedMarker.problem)}</p>
+                  <p><strong>{t('description')}:</strong> {selectedMarker.description}</p>
+                  <p><strong>{t('date')}:</strong> {selectedMarker.date}</p>
+                  <p><strong>{t('status')}:</strong> {getTranslatedStatus(selectedMarker.status)}</p>
                 </CardContent>
               </Card>
             </InfoWindow>

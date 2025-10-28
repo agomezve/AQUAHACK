@@ -74,6 +74,16 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
         return status;
     }
   };
+  
+  const getTranslatedProblem = (problem: Report['problem']) => {
+    const key = `problem_${problem.toLowerCase().replace(/_/g, '')}`;
+    return t(key);
+  }
+
+  const getTranslatedPriority = (priority: Report['priority']) => {
+    const key = `priority_${priority.toLowerCase()}`;
+    return t(key);
+  }
 
   return (
     <>
@@ -82,8 +92,8 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
           <TableHeader>
             <TableRow>
               <TableHead>{t('location')}</TableHead>
-              <TableHead>Problem</TableHead>
-              <TableHead>Priority</TableHead>
+              <TableHead>{t('problem')}</TableHead>
+              <TableHead>{t('priority')}</TableHead>
               <TableHead>{t('date')}</TableHead>
               <TableHead className="w-[150px]">{t('status')}</TableHead>
             </TableRow>
@@ -92,10 +102,10 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
             {reports.map((report) => (
               <TableRow key={report.id} onClick={() => setSelectedReportId(report.id)} className="cursor-pointer">
                 <TableCell>{report.location}</TableCell>
-                <TableCell>{report.problem.replace(/_/g, ' ')}</TableCell>
+                <TableCell>{getTranslatedProblem(report.problem)}</TableCell>
                 <TableCell>
                   <Badge variant={getPriorityBadgeVariant(report.priority)}>
-                    {report.priority}
+                    {getTranslatedPriority(report.priority)}
                   </Badge>
                 </TableCell>
                 <TableCell>{report.date}</TableCell>
@@ -103,14 +113,11 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
                   <Select
                     value={report.status}
                     onValueChange={(value: Report['status']) => {
-                      // Stop propagation to prevent dialog from opening when changing status
-                      // This is not working as expected with Radix Select inside a tr
-                      // A better approach would be to have an action menu
                       handleStatusChange(report.id, value);
                     }}
                   >
                     <SelectTrigger
-                      onClick={(e) => e.stopPropagation()} // Prevent row click
+                      onClick={(e) => e.stopPropagation()} 
                       className={cn(
                       'w-full',
                       report.status === 'Resolved' && 'border-green-500',
@@ -134,43 +141,43 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
       <Dialog open={!!selectedReport} onOpenChange={(open) => !open && setSelectedReportId(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Report Details</DialogTitle>
+            <DialogTitle>{t('reportDetails')}</DialogTitle>
             <DialogDescription>
-              Full details for report ID: {selectedReport?.id}
+              {t('reportDetailsDescription')} {selectedReport?.id}
             </DialogDescription>
           </DialogHeader>
           {selectedReport && (
             <div className="mt-4 space-y-4 text-sm">
               <div>
-                <strong className="font-medium text-foreground">Report ID:</strong>
+                <strong className="font-medium text-foreground">{t('reportId')}:</strong>
                 <p className="text-muted-foreground">{selectedReport.id}</p>
               </div>
               <div>
-                <strong className="font-medium text-foreground">Location:</strong>
+                <strong className="font-medium text-foreground">{t('location')}:</strong>
                 <p className="text-muted-foreground">{selectedReport.location}</p>
               </div>
               <div>
-                <strong className="font-medium text-foreground">Problem:</strong>
-                <p className="text-muted-foreground">{selectedReport.problem.replace(/_/g, ' ')}</p>
+                <strong className="font-medium text-foreground">{t('problem')}:</strong>
+                <p className="text-muted-foreground">{getTranslatedProblem(selectedReport.problem)}</p>
               </div>
               <div>
-                <strong className="font-medium text-foreground">Description:</strong>
+                <strong className="font-medium text-foreground">{t('description')}:</strong>
                 <p className="text-muted-foreground">{selectedReport.description}</p>
               </div>
               <div>
-                <strong className="font-medium text-foreground">Priority:</strong>
+                <strong className="font-medium text-foreground">{t('priority')}:</strong>
                 <p>
                   <Badge variant={getPriorityBadgeVariant(selectedReport.priority)}>
-                    {selectedReport.priority}
+                    {getTranslatedPriority(selectedReport.priority)}
                   </Badge>
                 </p>
               </div>
               <div>
-                <strong className="font-medium text-foreground">Date:</strong>
+                <strong className="font-medium text-foreground">{t('date')}:</strong>
                 <p className="text-muted-foreground">{selectedReport.date}</p>
               </div>
               <div>
-                <strong className="font-medium text-foreground">Status:</strong>
+                <strong className="font-medium text-foreground">{t('status')}:</strong>
                 <p className="text-muted-foreground">{getTranslatedStatus(selectedReport.status)}</p>
               </div>
             </div>
