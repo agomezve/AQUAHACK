@@ -61,17 +61,21 @@ const determineIssueDetails = ai.defineTool({
       ),
   }),
   outputSchema: z.object({
-    issueType: z.string().describe('The type of water contamination issue.'),
-    severity: z.string().describe('The severity of the water contamination.'),
+    issueType: z.enum(['Chemical', 'Biological', 'Physical', 'Unknown']),
+    severity: z.enum(['Low', 'Medium', 'High', 'Unknown']),
     location: z.string().describe('The location of the water contamination.'),
   }),
-  async resolve(input) {
-    // TODO: Implement the logic to determine issue details
-    return {
-      issueType: 'Unknown',
-      severity: 'Unknown',
-      location: 'Unknown',
-    };
+  async resolve({ issueDescription }) {
+    const { output } = await ai.generate({
+      prompt: `Analyze the following issue description and determine the issue type, severity, and location.
+      Issue Type should be one of: Chemical, Biological, Physical, or Unknown.
+      Severity should be one of: Low, Medium, High, or Unknown.
+      Location should be the specific place mentioned.
+      
+      Description: "${issueDescription}"`,
+      output: { schema: this.outputSchema },
+    });
+    return output!;
   },
 });
 
@@ -84,9 +88,11 @@ const provideGuidance = ai.defineTool({
     severity: z.string().describe('The severity of the water contamination.'),
   }),
   outputSchema: z.string().describe('Immediate guidance for the user.'),
-  async resolve(input) {
-    // TODO: Implement the logic to provide guidance
-    return 'Please contact your local water authority.';
+  async resolve({ issueType, severity }) {
+    const { text } = await ai.generate({
+      prompt: `Based on a ${severity} severity ${issueType} water contamination issue, provide immediate, concise guidance for the user.`,
+    });
+    return text;
   },
 });
 
@@ -105,9 +111,16 @@ const generateReport = ai.defineTool({
     location: z.string().describe('The location of the water contamination.'),
   }),
   outputSchema: z.string().describe('A detailed report of the issue.'),
-  async resolve(input) {
-    // TODO: Implement the logic to generate a detailed report
-    return 'A water contamination issue has been reported.';
+  async resolve({ issueDescription, issueType, severity, location }) {
+     const { text } = await ai.generate({
+      prompt: `Generate a formal report for authorities about a water contamination issue. 
+      The report should be based on the following details:
+      - Location: ${location}
+      - Severity: ${severity}
+      - Type: ${issueType}
+      - Original Description: "${issueDescription}"`,
+    });
+    return text;
   },
 });
 
