@@ -26,8 +26,8 @@ export type ReportIssueViaChatbotInput = z.infer<
 >;
 
 const ReportIssueViaChatbotOutputSchema = z.object({
-  issueType: z.string().describe('The type of water contamination issue.'),
-  severity: z.string().describe('The severity of the water contamination.'),
+  problem: z.enum(['BROKEN_PUMP', 'TURBID_WATER', 'DEAD_ANIMALS', 'BAD_SMELL', 'SICKNESS_AFTER_DRINKING', 'Unknown']).describe('The type of water contamination issue.'),
+  priority: z.enum(['LOW', 'MEDIUM', 'HIGH', 'Unknown']).describe('The priority of the water contamination.'),
   location: z.string().describe('The location of the water contamination.'),
   guidance: z
     .string()
@@ -35,6 +35,7 @@ const ReportIssueViaChatbotOutputSchema = z.object({
   report: z
     .string()
     .describe('A detailed report of the issue for the authorities.'),
+  description: z.string().describe('A summary of the problem reported by the user.')
 });
 export type ReportIssueViaChatbotOutput = z.infer<
   typeof ReportIssueViaChatbotOutputSchema
@@ -79,11 +80,12 @@ export async function reportIssueViaChatbot(
     console.error('Error calling Flowise API:', error);
     // In case of error, return a result that can be handled by the frontend
     return {
-        issueType: 'Unknown',
-        severity: 'Unknown',
+        problem: 'Unknown',
+        priority: 'Unknown',
         location: 'Unknown',
         guidance: 'An error occurred while trying to connect to the chatbot service. Please check the configuration.',
         report: 'Error connecting to chatbot service.',
+        description: 'No description available due to an error.'
     }
   }
 }

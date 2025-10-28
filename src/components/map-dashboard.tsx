@@ -20,8 +20,8 @@ import { cn } from '@/lib/utils';
 export function MapDashboard() {
   const [markers, setMarkers] = React.useState<MapMarkerData[]>(mapMarkers);
   const [date, setDate] = React.useState<Date>();
-  const [issueType, setIssueType] = React.useState('all');
-  const [severity, setSeverity] = React.useState('all');
+  const [problem, setProblem] = React.useState('all');
+  const [priority, setPriority] = React.useState('all');
 
   React.useEffect(() => {
     let filteredMarkers = mapMarkers;
@@ -31,45 +31,47 @@ export function MapDashboard() {
         (marker) => new Date(marker.date).toDateString() === date.toDateString()
         );
     }
-    if (issueType !== 'all') {
+    if (problem !== 'all') {
         filteredMarkers = filteredMarkers.filter(
-        (marker) => marker.issueType === issueType
+        (marker) => marker.problem === problem
         );
     }
-    if (severity !== 'all') {
+    if (priority !== 'all') {
         filteredMarkers = filteredMarkers.filter(
-        (marker) => marker.severity === severity
+        (marker) => marker.priority === priority
         );
     }
 
     setMarkers(filteredMarkers);
-  }, [date, issueType, severity]);
+  }, [date, problem, priority]);
 
   return (
     <div className="relative h-full">
       <div className="absolute top-0 left-0 z-10 w-full p-4">
         <div className="container mx-auto max-w-7xl">
             <div className="grid grid-cols-1 gap-2 rounded-lg border bg-background/80 p-4 shadow-lg backdrop-blur-sm sm:grid-cols-2 md:grid-cols-4">
-              <Select value={issueType} onValueChange={setIssueType}>
+              <Select value={problem} onValueChange={setProblem}>
                 <SelectTrigger>
                   <SelectValue placeholder="Filter by type..." />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Issue Types</SelectItem>
-                  <SelectItem value="Chemical">Chemical</SelectItem>
-                  <SelectItem value="Biological">Biological</SelectItem>
-                  <SelectItem value="Physical">Physical</SelectItem>
+                  <SelectItem value="all">All Problem Types</SelectItem>
+                  <SelectItem value="BROKEN_PUMP">Broken Pump</SelectItem>
+                  <SelectItem value="TURBID_WATER">Turbid Water</SelectItem>
+                  <SelectItem value="DEAD_ANIMALS">Dead Animals</SelectItem>
+                  <SelectItem value="BAD_SMELL">Bad Smell</SelectItem>
+                  <SelectItem value="SICKNESS_AFTER_DRINKING">Sickness</SelectItem>
                 </SelectContent>
               </Select>
-              <Select value={severity} onValueChange={setSeverity}>
+              <Select value={priority} onValueChange={setPriority}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Filter by severity..." />
+                  <SelectValue placeholder="Filter by priority..." />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Severities</SelectItem>
-                  <SelectItem value="Low">Low</SelectItem>
-                  <SelectItem value="Medium">Medium</SelectItem>
-                  <SelectItem value="High">High</SelectItem>
+                  <SelectItem value="all">All Priorities</SelectItem>
+                  <SelectItem value="LOW">Low</SelectItem>
+                  <SelectItem value="MEDIUM">Medium</SelectItem>
+                  <SelectItem value="HIGH">High</SelectItem>
                 </SelectContent>
               </Select>
               <Popover>
@@ -96,8 +98,8 @@ export function MapDashboard() {
               </Popover>
               <Button onClick={() => {
                   setDate(undefined);
-                  setIssueType('all');
-                  setSeverity('all');
+                  setProblem('all');
+                  setPriority('all');
               }}>
                 Clear Filters
               </Button>

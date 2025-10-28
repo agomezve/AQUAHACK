@@ -9,19 +9,19 @@ import {
 } from '@vis.gl/react-google-maps';
 import { type MapMarkerData } from '@/lib/data';
 import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from './ui/card';
 import { Badge } from './ui/badge';
 
 const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
-type SeverityColors = {
-    [key in 'Low' | 'Medium' | 'High']: { background: string, glyphColor: string, borderColor: string }
+type PriorityColors = {
+    [key in 'LOW' | 'MEDIUM' | 'HIGH']: { background: string, glyphColor: string, borderColor: string }
 }
 
-const severityColors: SeverityColors = {
-    Low: { background: '#34D399', glyphColor: '#ffffff', borderColor: '#10B981' }, // green
-    Medium: { background: '#FBBF24', glyphColor: '#ffffff', borderColor: '#F59E0B' }, // amber
-    High: { background: 'hsl(var(--destructive))', glyphColor: 'hsl(var(--destructive-foreground))', borderColor: 'hsl(var(--destructive))' }, // red from theme
+const priorityColors: PriorityColors = {
+    LOW: { background: '#34D399', glyphColor: '#ffffff', borderColor: '#10B981' }, // green
+    MEDIUM: { background: '#FBBF24', glyphColor: '#ffffff', borderColor: '#F59E0B' }, // amber
+    HIGH: { background: 'hsl(var(--destructive))', glyphColor: 'hsl(var(--destructive-foreground))', borderColor: 'hsl(var(--destructive))' }, // red from theme
 };
 
 export function ContaminationMap({ markers }: { markers: MapMarkerData[] }) {
@@ -63,37 +63,43 @@ export function ContaminationMap({ markers }: { markers: MapMarkerData[] }) {
             onClick={() => setSelectedMarkerId(marker.id)}
           >
              <Pin 
-                background={severityColors[marker.severity].background}
-                glyphColor={severityColors[marker.severity].glyphColor}
-                borderColor={severityColors[marker.severity].borderColor}
+                background={priorityColors[marker.priority].background}
+                glyphColor={priorityColors[marker.priority].glyphColor}
+                borderColor={priorityColors[marker.priority].borderColor}
              />
           </AdvancedMarker>
         ))}
 
-        {selectedMarkerId && markers.find(m => m.id === selectedMarkerId) && (
-          <InfoWindow
-            position={markers.find(m => m.id === selectedMarkerId)?.position}
-            onCloseClick={() => setSelectedMarkerId(null)}
-          >
-            <Card className="border-none shadow-none">
-              <CardHeader className="p-2">
-                <CardTitle className="flex items-center justify-between text-base">
-                  Incident Report
-                  <Badge variant={markers.find(m => m.id === selectedMarkerId)?.status === 'Resolved' ? 'secondary' : 'default'} className={
-                    markers.find(m => m.id === selectedMarkerId)?.severity === 'High' ? 'bg-destructive text-destructive-foreground' : ''
-                  }>
-                    {markers.find(m => m.id === selectedMarkerId)?.severity}
-                  </Badge>
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-2 text-sm text-muted-foreground">
-                <p><strong>Type:</strong> {markers.find(m => m.id === selectedMarkerId)?.issueType}</p>
-                <p><strong>Date:</strong> {markers.find(m => m.id === selectedMarkerId)?.date}</p>
-                <p><strong>Status:</strong> {markers.find(m => m.id === selectedMarkerId)?.status}</p>
-              </CardContent>
-            </Card>
-          </InfoWindow>
-        )}
+        {selectedMarkerId && markers.find(m => m.id === selectedMarkerId) && (() => {
+          const selectedMarker = markers.find(m => m.id === selectedMarkerId);
+          if (!selectedMarker) return null;
+          
+          return (
+            <InfoWindow
+              position={selectedMarker.position}
+              onCloseClick={() => setSelectedMarkerId(null)}
+            >
+              <Card className="border-none shadow-none max-w-xs">
+                <CardHeader className="p-2">
+                  <CardTitle className="flex items-center justify-between text-base">
+                    Incident Report
+                    <Badge variant={selectedMarker.status === 'Resolved' ? 'secondary' : 'default'} className={
+                      selectedMarker.priority === 'HIGH' ? 'bg-destructive text-destructive-foreground' : ''
+                    }>
+                      {selectedMarker.priority}
+                    </Badge>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-2 text-sm text-muted-foreground space-y-1">
+                  <p><strong>Problem:</strong> {selectedMarker.problem.replace(/_/g, ' ')}</p>
+                  <p><strong>Description:</strong> {selectedMarker.description}</p>
+                  <p><strong>Date:</strong> {selectedMarker.date}</p>
+                  <p><strong>Status:</strong> {selectedMarker.status}</p>
+                </CardContent>
+              </Card>
+            </InfoWindow>
+          )
+        })()}
       </Map>
     </APIProvider>
   );

@@ -62,7 +62,7 @@ export function Chatbot() {
         userLanguage: language,
       });
 
-      if (result.issueType === 'Unknown' || result.severity === 'Unknown' || result.location === 'Unknown') {
+      if (result.problem === 'Unknown' || result.priority === 'Unknown' || result.location === 'Unknown') {
         const clarificationMessage: Message = {
             id: Date.now().toString() + '-clarification',
             role: 'bot',
@@ -81,8 +81,8 @@ export function Chatbot() {
             <AlertDescription>{result.guidance}</AlertDescription>
           </Alert>
           <div className="text-xs text-muted-foreground space-y-1 pt-2">
-            <p><strong>{t('issueType')}:</strong> {result.issueType}</p>
-            <p><strong>{t('severity')}:</strong> {result.severity}</p>
+            <p><strong>Problem:</strong> {result.problem.replace(/_/g, ' ')}</p>
+            <p><strong>Priority:</strong> {result.priority}</p>
             <p><strong>{t('location')}:</strong> {result.location}</p>
           </div>
         </div>

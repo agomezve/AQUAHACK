@@ -37,13 +37,13 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
     );
   };
 
-  const getSeverityBadgeVariant = (severity: Report['severity']) => {
-    switch (severity) {
-      case 'High':
+  const getPriorityBadgeVariant = (priority: Report['priority']) => {
+    switch (priority) {
+      case 'HIGH':
         return 'destructive';
-      case 'Medium':
+      case 'MEDIUM':
         return 'default';
-      case 'Low':
+      case 'LOW':
         return 'secondary';
       default:
         return 'outline';
@@ -57,8 +57,9 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
           <TableRow>
             <TableHead>{t('reportId')}</TableHead>
             <TableHead>{t('location')}</TableHead>
-            <TableHead>{t('issueType')}</TableHead>
-            <TableHead>{t('severity')}</TableHead>
+            <TableHead>Problem</TableHead>
+            <TableHead>Description</TableHead>
+            <TableHead>Priority</TableHead>
             <TableHead>{t('date')}</TableHead>
             <TableHead className="w-[150px]">{t('status')}</TableHead>
           </TableRow>
@@ -68,10 +69,11 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
             <TableRow key={report.id}>
               <TableCell className="font-medium">{report.id}</TableCell>
               <TableCell>{report.location}</TableCell>
-              <TableCell>{report.issueType}</TableCell>
+              <TableCell>{report.problem.replace(/_/g, ' ')}</TableCell>
+              <TableCell className="max-w-[300px] truncate">{report.description}</TableCell>
               <TableCell>
-                <Badge variant={getSeverityBadgeVariant(report.severity)}>
-                  {report.severity}
+                <Badge variant={getPriorityBadgeVariant(report.priority)}>
+                  {report.priority}
                 </Badge>
               </TableCell>
               <TableCell>{report.date}</TableCell>
@@ -89,7 +91,7 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
                     <SelectValue placeholder={t('setStatus')} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="Received">{t('received')}</SelectItem>
+                    <SelectItem value="OPEN">{t('received')}</SelectItem>
                     <SelectItem value="In Progress">{t('inProgress')}</SelectItem>
                     <SelectItem value="Resolved">{t('resolved')}</SelectItem>
                   </SelectContent>
