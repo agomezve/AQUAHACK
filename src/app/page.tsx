@@ -66,7 +66,7 @@ export default function DashboardPage() {
   return (
     <div className="container mx-auto flex flex-1 flex-col py-8">
       <Card className="mb-8 flex flex-col overflow-hidden">
-        <div className="flex items-center justify-center bg-card p-4">
+        <div className="flex items-center justify-center p-4">
           <Image
             src="https://i.imgur.com/Omvscmk.png"
             alt="AquaHack App Logo"
