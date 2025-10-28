@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Map, MessageCircle, Shield } from 'lucide-react';
+import { BookOpen, Map, MessageCircle, Shield, Droplet } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -34,6 +34,11 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
       href: '/map',
       label: t('contaminationMap'),
       icon: Map,
+    },
+    {
+      href: '/potable-water',
+      label: t('potableWater'),
+      icon: Droplet,
     },
     {
       href: '/resources',

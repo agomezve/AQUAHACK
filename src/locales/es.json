@@ -71,5 +71,16 @@
   "report_desc_3": "El agua del grifo público está muy marrón y fangosa, probablemente debido a las fuertes lluvias. Está obstruyendo los filtros.",
   "report_desc_4": "Un fuerte olor a químicos o aguas residuales proviene del agua del pozo. La gente se niega a usarla.",
   "report_desc_5": "Se encontró un animal pequeño, posiblemente una rata, flotando en el pozo abierto esta mañana. El agua está contaminada.",
-  "report_desc_6": "La bomba no está rota, pero tiene una fuga importante en la base y la presión del agua es muy baja. Tarda 10 minutos en llenar un bidón."
+  "report_desc_6": "La bomba no está rota, pero tiene una fuga importante en la base y la presión del agua es muy baja. Tarda 10 minutos en llenar un bidón.",
+  "potableWater": "Agua Potable",
+  "potableWaterMap": "Mapa de Agua Potable",
+  "potableWaterPoint": "Punto de Agua Potable",
+  "locationName": "Nombre de la Ubicación",
+  "city": "Ciudad",
+  "type": "Tipo",
+  "lastCheckDate": "Última Verificación",
+  "waterpoint_type_well": "Pozo",
+  "waterpoint_type_spring": "Manantial",
+  "waterpoint_type_fountain": "Fuente / Grifo",
+  "waterpoint_type_distribution_truck": "Camión de Distribución"
 }

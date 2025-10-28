@@ -71,5 +71,16 @@
   "report_desc_3": "Maji kutoka kwenye bomba la umma yana rangi ya kahawia na matope, huenda kutokana na mvua kubwa. Yanaziba vichungi.",
   "report_desc_4": "Harufu kali ya kemikali au maji taka inatoka kwenye maji ya kisima. Watu wanakataa kuyatumia.",
   "report_desc_5": "Mnyama mdogo, pengine panya, amepatikana akielea kwenye kisima wazi asubuhi ya leo. Maji yamechafuliwa.",
-  "report_desc_6": "Pampu haijavunjika, lakini inavuja sana kwenye msingi na shinikizo la maji ni dogo sana. Inachukua dakika 10 kujaza dumu moja."
+  "report_desc_6": "Pampu haijavunjika, lakini inavuja sana kwenye msingi na shinikizo la maji ni dogo sana. Inachukua dakika 10 kujaza dumu moja.",
+  "potableWater": "Maji ya Kunywa",
+  "potableWaterMap": "Ramani ya Maji ya Kunywa",
+  "potableWaterPoint": "Kituo cha Maji ya Kunywa",
+  "locationName": "Jina la Mahali",
+  "city": "Mji",
+  "type": "Aina",
+  "lastCheckDate": "Tarehe ya Mwisho ya Ukaguzi",
+  "waterpoint_type_well": "Kisima",
+  "waterpoint_type_spring": "Chemchemi",
+  "waterpoint_type_fountain": "Bomba la Umma",
+  "waterpoint_type_distribution_truck": "Gari la Usambazaji"
 }

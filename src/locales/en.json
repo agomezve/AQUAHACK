@@ -71,5 +71,16 @@
   "report_desc_3": "Water from the public tap is very brown and muddy, likely due to heavy rains. It is clogging filters.",
   "report_desc_4": "A strong chemical or sewage smell is coming from the well water. People are refusing to use it.",
   "report_desc_5": "A small animal, possibly a rat, was found floating in the open well this morning. The water is contaminated.",
-  "report_desc_6": "The pump is not broken, but it is leaking badly at the base and the water pressure is very low. It takes 10 minutes to fill one jerrycan."
+  "report_desc_6": "The pump is not broken, but it is leaking badly at the base and the water pressure is very low. It takes 10 minutes to fill one jerrycan.",
+  "potableWater": "Potable Water",
+  "potableWaterMap": "Potable Water Map",
+  "potableWaterPoint": "Potable Water Point",
+  "locationName": "Location Name",
+  "city": "City",
+  "type": "Type",
+  "lastCheckDate": "Last Check Date",
+  "waterpoint_type_well": "Well (Borehole)",
+  "waterpoint_type_spring": "Spring",
+  "waterpoint_type_fountain": "Fountain / Tap",
+  "waterpoint_type_distribution_truck": "Distribution Truck"
 }
