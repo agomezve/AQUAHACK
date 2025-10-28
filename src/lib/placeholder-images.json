@@ -23,6 +23,12 @@
       "description": "A person using a LifeStraw water filter to drink directly from a water source.",
       "imageUrl": "https://cristinaalcalammk.wordpress.com/wp-content/uploads/2015/04/lifestraw-11.jpg",
       "imageHint": "water filter"
+    },
+    {
+      "id": "resource-chemical-disinfection",
+      "description": "Water purification tablets for chemical disinfection.",
+      "imageUrl": "https://campingsport.es/img/cms/pastillassss.jpg",
+      "imageHint": "purification tablets"
     }
   ]
 }

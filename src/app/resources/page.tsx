@@ -18,6 +18,7 @@ export default function ResourcesPage() {
   const heroImage = PlaceHolderImages.find(p => p.id === 'resource-water-testing');
   const boilingWaterImage = PlaceHolderImages.find(p => p.id === 'resource-boiling-water');
   const waterFilterImage = PlaceHolderImages.find(p => p.id === 'resource-water-filter');
+  const chemicalDisinfectionImage = PlaceHolderImages.find(p => p.id === 'resource-chemical-disinfection');
   const { t } = useTranslations();
 
   const resources = useMemo(() => [
@@ -54,6 +55,7 @@ export default function ResourcesPage() {
         id: 'treat-2',
         question: t('res-2-method-2-q'),
         answer: t('res-2-method-2-a'),
+        image: chemicalDisinfectionImage,
     },
     {
         id: 'treat-3',
@@ -61,7 +63,7 @@ export default function ResourcesPage() {
         answer: t('res-2-method-3-a'),
         image: waterFilterImage,
     },
-  ], [t, boilingWaterImage, waterFilterImage]);
+  ], [t, boilingWaterImage, waterFilterImage, chemicalDisinfectionImage]);
 
   return (
     <div className="container mx-auto max-w-4xl py-8">

@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
         hostname: 'cristinaalcalammk.wordpress.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'campingsport.es',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
