@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
 import { reports as initialReports, mapMarkers as initialMapMarkers, Report, MapMarkerData, generateNewReportId } from '@/lib/data';
 import { useToast } from './use-toast';
 import { useTranslations } from './use-translations';
@@ -25,6 +25,11 @@ export const DataProvider = ({ children }: { children: React.ReactNode }) => {
   const [mapMarkers, setMapMarkers] = useState<MapMarkerData[]>(initialMapMarkers);
   const { toast } = useToast();
   const { t } = useTranslations();
+  
+  useEffect(() => {
+    setReports(initialReports);
+    setMapMarkers(initialMapMarkers);
+  }, []);
 
   const geocodeLocation = useCallback(async (address: string): Promise<{ lat: number; lng: number } | null> => {
     const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
@@ -71,33 +76,36 @@ export const DataProvider = ({ children }: { children: React.ReactNode }) => {
       return;
     }
     
-    const newId = generateNewReportId(reports);
-    const currentDate = new Date().toISOString().split('T')[0];
+    setReports(prevReports => {
+      const newId = generateNewReportId(prevReports);
+      const currentDate = new Date().toISOString().split('T')[0];
 
-    const newReport: Report = {
-      id: newId,
-      location: data.location,
-      problem: data.problem,
-      description: data.description,
-      priority: data.priority,
-      date: currentDate,
-      status: 'OPEN',
-    };
+      const newReport: Report = {
+        id: newId,
+        location: data.location,
+        problem: data.problem,
+        description: data.description,
+        priority: data.priority,
+        date: currentDate,
+        status: 'OPEN',
+      };
+      
+      const newMapMarker: MapMarkerData = {
+        id: newId,
+        position: position,
+        problem: data.problem,
+        priority: data.priority,
+        date: currentDate,
+        status: 'OPEN',
+        description: data.description,
+      };
 
-    const newMapMarker: MapMarkerData = {
-      id: newId,
-      position: position,
-      problem: data.problem,
-      priority: data.priority,
-      date: currentDate,
-      status: 'OPEN',
-      description: data.description,
-    };
+      setMapMarkers(prevMapMarkers => [newMapMarker, ...prevMapMarkers]);
+      
+      return [newReport, ...prevReports];
+    });
 
-    setReports(prevReports => [newReport, ...prevReports]);
-    setMapMarkers(prevMapMarkers => [newMapMarker, ...prevMapMarkers]);
-
-  }, [geocodeLocation, reports]);
+  }, [geocodeLocation]);
 
   return (
     <DataContext.Provider value={{ reports, mapMarkers, addReport }}>
