@@ -64,7 +64,7 @@ export function FlowiseChatbot() {
               }
             },
             button: {
-                backgroundColor: "hsl(var(--primary))",
+                backgroundColor: "hsl(var(--destructive))",
                 right: 20,
                 bottom: 20,
                 size: "large",
