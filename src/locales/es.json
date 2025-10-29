@@ -107,15 +107,15 @@
   "dashboard_report_cta": "Reportar Ahora",
   "dashboard_map_title": "Mapa de Contaminación",
   "dashboard_map_desc": "Visualiza un mapa en tiempo real de todos los incidentes de contaminación del agua reportados.",
-  "dashboard_map_cta": "Ver Mapa",
+  "dashboard_map_cta": "Ir al Mapa de Contaminación",
   "dashboard_potable_title": "Agua Potable",
   "dashboard_potable_desc": "Encuentra fuentes verificadas de agua segura y potable cerca de ti.",
   "dashboard_potable_cta": "Buscar Agua",
   "dashboard_resources_title": "Guía del Agua",
   "dashboard_resources_desc": "Aprende a identificar el agua contaminada y qué hacer al respecto.",
-  "dashboard_resources_cta": "Acceder a la Guía",
   "dashboard_authorities_title": "Reportes Recibidos",
   "dashboard_authorities_desc": "Visualiza, gestiona y resuelve los informes de contaminación del agua.",
   "dashboard_authorities_cta": "Acceder al Panel",
-  "showFilters": "Mostrar Filtros"
+  "showFilters": "Mostrar Filtros",
+  "dashboard_resources_cta": "Acceder a la Guía"
 }
