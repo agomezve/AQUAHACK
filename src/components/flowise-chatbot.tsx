@@ -12,9 +12,9 @@ export function FlowiseChatbot() {
       if (existingScript) {
         existingScript.remove();
       }
-      const chatbotContainer = document.getElementById('chatbot');
+      const chatbotContainer = document.querySelector('flowise-chatbot');
       if (chatbotContainer) {
-        chatbotContainer.innerHTML = '';
+        chatbotContainer.remove();
       }
     };
     
@@ -28,7 +28,7 @@ export function FlowiseChatbot() {
 
     script.onload = () => {
       if (window.Chatbot) {
-        window.Chatbot.initFull({
+        window.Chatbot.init({
           chatflowid: '1cc87575-ba73-40d9-bd07-5b03a1303d24',
           apiHost: 'https://cloud.flowiseai.com',
           chatflowConfig: {
@@ -43,8 +43,6 @@ export function FlowiseChatbot() {
             chatWindow: {
               welcomeMessage: t('welcomeMessage'),
               backgroundColor: "hsl(var(--background))",
-              height: '100%',
-              width: '100%',
               fontSize: 16,
               poweredByTextColor: "hsl(var(--muted-foreground))",
               botMessage: {
@@ -64,6 +62,13 @@ export function FlowiseChatbot() {
                 textColor: "hsl(var(--foreground))",
                 sendButtonColor: "hsl(var(--primary))",
               }
+            },
+            button: {
+                backgroundColor: "hsl(var(--primary))",
+                right: 20,
+                bottom: 20,
+                size: "medium",
+                iconColor: "white",
             }
           }
         });
@@ -77,7 +82,7 @@ export function FlowiseChatbot() {
     };
   }, [t]);
 
-  return <div id="chatbot" className="h-full w-full"></div>;
+  return null;
 }
 
 declare global {

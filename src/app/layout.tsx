@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { MainLayout } from '@/components/layout/main-layout';
 import { Toaster } from '@/components/ui/toaster';
 import { TranslationsProvider } from '@/hooks/use-translations';
+import { FlowiseChatbot } from '@/components/flowise-chatbot';
 
 export const metadata: Metadata = {
   title: 'AquaHack',
@@ -34,8 +35,9 @@ export default function RootLayout({
       <body className={cn('font-body antialiased')}>
         <TranslationsProvider>
           <MainLayout>{children}</MainLayout>
+          <FlowiseChatbot />
+          <Toaster />
         </TranslationsProvider>
-        <Toaster />
       </body>
     </html>
   );

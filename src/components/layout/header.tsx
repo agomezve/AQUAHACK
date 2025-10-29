@@ -18,7 +18,6 @@ export function Header() {
 
   const titles: Record<string, string> = {
     '/': t('dashboard'),
-    '/report-issue': t('aiChatReport'),
     '/map': t('contaminationMap'),
     '/potable-water': t('potableWaterMap'),
     '/resources': t('waterSafetyGuide'),

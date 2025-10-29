@@ -5,7 +5,6 @@ import {
   Droplet,
   Home,
   Map,
-  MessageCircle,
   Shield,
 } from 'lucide-react';
 import Image from 'next/image';
@@ -26,13 +25,6 @@ export default function DashboardPage() {
   const heroImage = PlaceHolderImages.find((p) => p.id === 'hero-water-source');
 
   const sections = [
-    {
-      icon: MessageCircle,
-      href: '/report-issue',
-      title: t('dashboard_report_title'),
-      description: t('dashboard_report_desc'),
-      cta: t('dashboard_report_cta'),
-    },
     {
       icon: Map,
       href: '/map',
@@ -95,7 +87,7 @@ export default function DashboardPage() {
         </div>
       </Card>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
         {sections.map((section) => (
           <Card key={section.href} className="flex flex-col">
             <CardHeader>
