@@ -8,6 +8,12 @@ import { TranslationsProvider } from '@/hooks/use-translations';
 export const metadata: Metadata = {
   title: 'AquaHack',
   description: 'Reporting water contamination issues instantly.',
+  // To change the app icon, place your icon files (e.g., icon.png, apple-touch-icon.png)
+  // in a 'public' directory in the root of your project.
+  icons: {
+    icon: '/icon.png', // For Android home screen
+    apple: '/apple-touch-icon.png', // For iOS home screen
+  },
 };
 
 export default function RootLayout({
