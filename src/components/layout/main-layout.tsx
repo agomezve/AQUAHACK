@@ -47,7 +47,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
     },
     {
       href: '/resources',
-      label: t('resources'),
+      label: t('waterSafetyGuide'),
       icon: BookOpen,
     },
     {

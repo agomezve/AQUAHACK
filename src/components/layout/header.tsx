@@ -21,7 +21,7 @@ export function Header() {
     '/report-issue': t('aiChatReport'),
     '/map': t('contaminationMap'),
     '/potable-water': t('potableWaterMap'),
-    '/resources': t('educationalResources'),
+    '/resources': t('waterSafetyGuide'),
     '/authorities': t('authoritiesPanel'),
   };
 
