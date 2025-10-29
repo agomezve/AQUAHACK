@@ -10,12 +10,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from './ui/select';
-import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
-import { Calendar as CalendarIcon, SlidersHorizontal } from 'lucide-react';
-import { format } from 'date-fns';
-import { Calendar } from './ui/calendar';
+import { SlidersHorizontal } from 'lucide-react';
 import { mapMarkers, type MapMarkerData } from '@/lib/data';
-import { cn } from '@/lib/utils';
 import { useTranslations } from '@/hooks/use-translations';
 import {
   Collapsible,
@@ -25,7 +21,6 @@ import {
 
 export function MapDashboard() {
   const [markers, setMarkers] = React.useState<MapMarkerData[]>(mapMarkers);
-  const [date, setDate] = React.useState<Date>();
   const [problem, setProblem] = React.useState('all');
   const [priority, setPriority] = React.useState('all');
   const [isOpen, setIsOpen] = React.useState(false);
@@ -34,11 +29,6 @@ export function MapDashboard() {
   React.useEffect(() => {
     let filteredMarkers = mapMarkers;
 
-    if (date) {
-      filteredMarkers = filteredMarkers.filter(
-        (marker) => new Date(marker.date).toDateString() === date.toDateString()
-      );
-    }
     if (problem !== 'all') {
       filteredMarkers = filteredMarkers.filter(
         (marker) => marker.problem === problem
@@ -51,10 +41,9 @@ export function MapDashboard() {
     }
 
     setMarkers(filteredMarkers);
-  }, [date, problem, priority]);
+  }, [problem, priority]);
 
   const handleClearFilters = () => {
-    setDate(undefined);
     setProblem('all');
     setPriority('all');
   };
@@ -76,7 +65,7 @@ export function MapDashboard() {
             </CollapsibleTrigger>
           </div>
           <CollapsibleContent>
-            <div className="grid grid-cols-1 gap-2 rounded-lg border bg-background/80 p-4 shadow-lg backdrop-blur-sm sm:grid-cols-2 md:grid-cols-4">
+            <div className="grid grid-cols-1 gap-2 rounded-lg border bg-background/80 p-4 shadow-lg backdrop-blur-sm sm:grid-cols-2 md:grid-cols-3">
               <Select value={problem} onValueChange={setProblem}>
                 <SelectTrigger>
                   <SelectValue placeholder={t('filterByType')} />
@@ -109,28 +98,6 @@ export function MapDashboard() {
                   <SelectItem value="HIGH">{t('priority_high')}</SelectItem>
                 </SelectContent>
               </Select>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    variant={'outline'}
-                    className={cn(
-                      'justify-start text-left font-normal',
-                      !date && 'text-muted-foreground'
-                    )}
-                  >
-                    <CalendarIcon className="mr-2 h-4 w-4" />
-                    {date ? format(date, 'PPP') : <span>{t('pickADate')}</span>}
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0">
-                  <Calendar
-                    mode="single"
-                    selected={date}
-                    onSelect={setDate}
-                    initialFocus
-                  />
-                </PopoverContent>
-              </Popover>
               <Button onClick={handleClearFilters}>{t('clearFilters')}</Button>
             </div>
           </CollapsibleContent>
