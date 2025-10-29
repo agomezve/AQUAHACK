@@ -111,7 +111,7 @@ export default function ReportIssuePage() {
             <CardTitle>{t('aiChatReport')}</CardTitle>
             <CardDescription>{t('welcomeMessage')}</CardDescription>
           </CardHeader>
-          <CardContent className="flex-1">
+          <CardContent className="flex flex-1 flex-col">
              <FlowiseChatbot />
           </CardContent>
         </Card>
