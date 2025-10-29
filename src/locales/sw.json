@@ -4,7 +4,7 @@
   "aiChatReport": "Ripoti ya Gumzo la AI",
   "contaminationMap": "Ramani ya Uchafuzi",
   "educationalResources": "Nyenzo za Kielimu",
-  "authoritiesPanel": "Jopo la Mamlaka",
+  "authoritiesPanel": "Ripoti Zilizopokewa",
   "dashboard": "Dashibodi",
   "reportIssue": "Ripoti Suala",
   "resources": "Nyenzo",
@@ -67,7 +67,6 @@
   "allProblemTypes": "Aina zote za Matatizo",
   "filterByPriority": "Chuja kwa kipaumbele...",
   "allPriorities": "Vipaumbele Vyote",
-  "pickADate": "Chagua tarehe",
   "clearFilters": "Futa Vichujio",
   "report_desc_1": "Mkono mkuu wa pampu ya kisima umevunjika. Jamii nzima haina upatikanaji wa maji safi.",
   "report_desc_2": "Watoto kadhaa wanaripoti kuhara na kutapika vikali baada ya kunywa maji kutoka kwenye kisima cha chemchemi karibu na soko.",
@@ -115,8 +114,8 @@
   "dashboard_resources_title": "Nyenzo za Usalama",
   "dashboard_resources_desc": "Jifunze jinsi ya kutambua maji yaliyochafuliwa na nini cha kufanya.",
   "dashboard_resources_cta": "Jifunze Zaidi",
-  "dashboard_authorities_title": "Jopo la Mamlaka",
-  "dashboard_authorities_desc": "Dashibodi kwa mamlaka kutazama, kudhibiti, na kutatua masuala yaliyoripotiwa.",
+  "dashboard_authorities_title": "Ripoti Zilizopokewa",
+  "dashboard_authorities_desc": "Dashibodi ya mamlaka kutazama, kudhibiti, na kutatua masuala yaliyoripotiwa.",
   "dashboard_authorities_cta": "Fikia Jopo",
   "showFilters": "Onyesha Vichujio"
 }

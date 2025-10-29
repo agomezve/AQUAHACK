@@ -9,13 +9,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { type Report } from '@/lib/data';
 import { cn } from '@/lib/utils';
@@ -40,14 +33,6 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
   const selectedReport = React.useMemo(() => {
     return reports.find(report => report.id === selectedReportId) || null;
   }, [reports, selectedReportId]);
-
-  const handleStatusChange = (reportId: string, newStatus: Report['status']) => {
-    setReports((prevReports) =>
-      prevReports.map((report) =>
-        report.id === reportId ? { ...report, status: newStatus } : report
-      )
-    );
-  };
 
   const getPriorityBadgeVariant = (priority: Report['priority']) => {
     switch (priority) {
@@ -84,6 +69,20 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
     const key = `priority_${priority.toLowerCase()}`;
     return t(key);
   }
+  
+  const getStatusBadgeClass = (status: Report['status']) => {
+    switch (status) {
+      case 'Resolved':
+        return 'bg-green-100 text-green-800 border-green-200 dark:bg-green-900/50 dark:text-green-300 dark:border-green-800';
+      case 'In Progress':
+        return 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-900/50 dark:text-amber-300 dark:border-amber-800';
+      case 'OPEN':
+        return 'bg-blue-100 text-blue-800 border-blue-200 dark:bg-blue-900/50 dark:text-blue-300 dark:border-blue-800';
+      default:
+        return 'bg-muted text-muted-foreground';
+    }
+  };
+
 
   return (
     <>
@@ -95,7 +94,7 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
               <TableHead>{t('problem')}</TableHead>
               <TableHead>{t('priority')}</TableHead>
               <TableHead>{t('date')}</TableHead>
-              <TableHead className="w-[150px]">{t('status')}</TableHead>
+              <TableHead>{t('status')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -110,27 +109,9 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
                 </TableCell>
                 <TableCell>{report.date}</TableCell>
                 <TableCell>
-                  <Select
-                    value={report.status}
-                    onValueChange={(value: Report['status']) => {
-                      handleStatusChange(report.id, value);
-                    }}
-                  >
-                    <SelectTrigger
-                      onClick={(e) => e.stopPropagation()} 
-                      className={cn(
-                      'w-full',
-                      report.status === 'Resolved' && 'border-green-500',
-                      report.status === 'In Progress' && 'border-amber-500'
-                    )}>
-                      <SelectValue placeholder={t('setStatus')} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="OPEN">{t('received')}</SelectItem>
-                      <SelectItem value="In Progress">{t('inProgress')}</SelectItem>
-                      <SelectItem value="Resolved">{t('resolved')}</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <Badge className={cn('whitespace-nowrap', getStatusBadgeClass(report.status))}>
+                    {getTranslatedStatus(report.status)}
+                  </Badge>
                 </TableCell>
               </TableRow>
             ))}
@@ -178,7 +159,9 @@ export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
               </div>
               <div>
                 <strong className="font-medium text-foreground">{t('status')}:</strong>
-                <p className="text-muted-foreground">{getTranslatedStatus(selectedReport.status)}</p>
+                <Badge className={cn('whitespace-nowrap', getStatusBadgeClass(selectedReport.status))}>
+                    {getTranslatedStatus(selectedReport.status)}
+                </Badge>
               </div>
             </div>
           )}
