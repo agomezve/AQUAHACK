@@ -111,13 +111,10 @@
   "dashboard_potable_title": "Maji ya Kunywa",
   "dashboard_potable_desc": "Pata vyanzo vilivyothibitishwa vya maji salama ya kunywa karibu nawe.",
   "dashboard_potable_cta": "Pata Maji",
-  "dashboard_resources_title": "Nyenzo za Usalama",
+  "dashboard_resources_title": "Mwongozo wa Maji",
   "dashboard_resources_desc": "Jifunze jinsi ya kutambua maji yaliyochafuliwa na nini cha kufanya.",
-  "dashboard_resources_cta": "Jifunze Zaidi",
   "dashboard_authorities_title": "Ripoti Zilizopokewa",
   "dashboard_authorities_desc": "Dashibodi ya mamlaka kutazama, kudhibiti, na kutatua masuala yaliyoripotiwa.",
   "dashboard_authorities_cta": "Fikia Jopo",
   "showFilters": "Onyesha Vichujio"
 }
-
-    

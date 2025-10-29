@@ -111,13 +111,10 @@
   "dashboard_potable_title": "Potable Water",
   "dashboard_potable_desc": "Find verified sources of safe, drinkable water near you.",
   "dashboard_potable_cta": "Find Water",
-  "dashboard_resources_title": "Safety Resources",
+  "dashboard_resources_title": "Water Guide",
   "dashboard_resources_desc": "Learn how to identify contaminated water and what to do about it.",
-  "dashboard_resources_cta": "Learn More",
   "dashboard_authorities_title": "Received Reports",
   "dashboard_authorities_desc": "Dashboard for authorities to view, manage, and resolve reported issues.",
   "dashboard_authorities_cta": "Access Panel",
   "showFilters": "Show Filters"
 }
-
-    
