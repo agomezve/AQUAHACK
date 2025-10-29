@@ -1,7 +1,6 @@
 'use client';
 
 import { FlowiseChatbot } from '@/components/flowise-chatbot';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useTranslations } from '@/hooks/use-translations';
 import { reports, mapMarkers, generateNewReportId, type Report, type MapMarkerData } from '@/lib/data';
@@ -18,12 +17,7 @@ type FlowiseData = {
 
 export default function ReportIssuePage() {
   const { t } = useTranslations();
-  const [chatKey, setChatKey] = useState(0);
   const { toast } = useToast();
-
-  const handleNewReport = () => {
-    setChatKey(prevKey => prevKey + 1);
-  };
 
   const geocodeLocation = async (address: string): Promise<{ lat: number; lng: number } | null> => {
     const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
@@ -98,8 +92,6 @@ export default function ReportIssuePage() {
         description: `Report ${newId} for ${data.location} has been created.`,
       });
       
-      // Reset chat for the next report
-      handleNewReport();
     }
   }, [t, toast]);
 
@@ -119,12 +111,8 @@ export default function ReportIssuePage() {
             <CardTitle>{t('aiChatReport')}</CardTitle>
             <CardDescription>{t('welcomeMessage')}</CardDescription>
           </CardHeader>
-          <CardContent className="flex flex-1 flex-col items-center justify-center space-y-4">
-             <p className="text-sm text-muted-foreground text-center">
-                Click the button to start a new report. The chat window will open.
-             </p>
-            <Button onClick={handleNewReport}>{t('dashboard_report_cta')}</Button>
-            <FlowiseChatbot key={chatKey} />
+          <CardContent className="flex-1">
+             <FlowiseChatbot />
           </CardContent>
         </Card>
       </div>

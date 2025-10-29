@@ -12,9 +12,9 @@ export function FlowiseChatbot() {
       if (existingScript) {
         existingScript.remove();
       }
-      const bubble = document.querySelector('flowise-chatbot');
-      if(bubble) {
-        bubble.remove();
+      const chatbotContainer = document.getElementById('chatbot');
+      if (chatbotContainer) {
+        chatbotContainer.innerHTML = '';
       }
     };
     
@@ -28,12 +28,10 @@ export function FlowiseChatbot() {
 
     script.onload = () => {
       if (window.Chatbot) {
-        window.Chatbot.init({
+        window.Chatbot.initFull({
           chatflowid: '1cc87575-ba73-40d9-bd07-5b03a1303d24',
           apiHost: 'https://cloud.flowiseai.com',
           chatflowConfig: {
-            // This is where we can listen for the final JSON
-            // and dispatch an event for the parent component to catch.
             onMessage: (message: { type: string; message: any; isJSON: boolean }) => {
               if (message.type === 'end' && message.isJSON) {
                 const event = new CustomEvent('flowise-json', { detail: message.message });
@@ -42,19 +40,11 @@ export function FlowiseChatbot() {
             }
           },
           theme: {
-            button: {
-                backgroundColor: "hsl(var(--primary))",
-                right: 20,
-                bottom: 20,
-                size: "medium",
-                iconColor: "white",
-                customIconSrc: "https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/svg/google-messages.svg",
-            },
             chatWindow: {
               welcomeMessage: t('welcomeMessage'),
               backgroundColor: "hsl(var(--card))",
-              height: 600,
-              width: 400,
+              height: '100%',
+              width: '100%',
               fontSize: 16,
               poweredByTextColor: "hsl(var(--muted-foreground))",
               botMessage: {
@@ -87,13 +77,14 @@ export function FlowiseChatbot() {
     };
   }, [t]);
 
-  return null;
+  return <div id="chatbot" className="h-full w-full"></div>;
 }
 
 declare global {
     interface Window {
         Chatbot: {
             init: (options: any) => void;
+            initFull: (options: any) => void;
         }
     }
 }
