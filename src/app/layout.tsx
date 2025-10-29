@@ -5,6 +5,7 @@ import { MainLayout } from '@/components/layout/main-layout';
 import { Toaster } from '@/components/ui/toaster';
 import { TranslationsProvider } from '@/hooks/use-translations';
 import { FlowiseChatbot } from '@/components/flowise-chatbot';
+import { DataProvider } from '@/hooks/use-data';
 
 export const metadata: Metadata = {
   title: 'AquaHack',
@@ -34,9 +35,11 @@ export default function RootLayout({
       </head>
       <body className={cn('font-body antialiased')}>
         <TranslationsProvider>
-          <MainLayout>{children}</MainLayout>
-          <FlowiseChatbot />
-          <Toaster />
+          <DataProvider>
+            <MainLayout>{children}</MainLayout>
+            <FlowiseChatbot />
+            <Toaster />
+          </DataProvider>
         </TranslationsProvider>
       </body>
     </html>

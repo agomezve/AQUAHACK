@@ -22,11 +22,10 @@ import {
 } from '@/components/ui/dialog';
 
 type AuthoritiesTableProps = {
-  initialReports: Report[];
+  reports: Report[];
 };
 
-export function AuthoritiesTable({ initialReports }: AuthoritiesTableProps) {
-  const [reports, setReports] = React.useState<Report[]>(initialReports);
+export function AuthoritiesTable({ reports }: AuthoritiesTableProps) {
   const [selectedReportId, setSelectedReportId] = React.useState<string | null>(null);
   const { t } = useTranslations();
   

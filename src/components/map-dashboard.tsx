@@ -11,23 +11,25 @@ import {
   SelectValue,
 } from './ui/select';
 import { SlidersHorizontal } from 'lucide-react';
-import { mapMarkers, type MapMarkerData } from '@/lib/data';
+import { type MapMarkerData } from '@/lib/data';
 import { useTranslations } from '@/hooks/use-translations';
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
+import { useDataContext } from '@/hooks/use-data';
 
 export function MapDashboard() {
-  const [markers, setMarkers] = React.useState<MapMarkerData[]>(mapMarkers);
+  const { mapMarkers: allMapMarkers } = useDataContext();
+  const [markers, setMarkers] = React.useState<MapMarkerData[]>(allMapMarkers);
   const [problem, setProblem] = React.useState('all');
   const [priority, setPriority] = React.useState('all');
   const [isOpen, setIsOpen] = React.useState(false);
   const { t } = useTranslations();
 
   React.useEffect(() => {
-    let filteredMarkers = mapMarkers;
+    let filteredMarkers = allMapMarkers;
 
     if (problem !== 'all') {
       filteredMarkers = filteredMarkers.filter(
@@ -41,7 +43,7 @@ export function MapDashboard() {
     }
 
     setMarkers(filteredMarkers);
-  }, [problem, priority]);
+  }, [problem, priority, allMapMarkers]);
 
   const handleClearFilters = () => {
     setProblem('all');

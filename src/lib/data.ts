@@ -217,8 +217,8 @@ export const reports: Report[] = [
   }
 ];
 
-export const generateNewReportId = (): string => {
-  const existingIds = reports.map(r => parseInt(r.id.split('-')[1]));
+export const generateNewReportId = (currentReports: Report[]): string => {
+  const existingIds = currentReports.map(r => parseInt(r.id.split('-')[1]));
   const maxId = Math.max(0, ...existingIds);
   const newId = maxId + 1;
   return `REP-${String(newId).padStart(3, '0')}`;
@@ -446,3 +446,4 @@ export const mapMarkers: MapMarkerData[] = [
     
 
     
+

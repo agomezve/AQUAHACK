@@ -19,7 +19,7 @@ import { Header } from './header';
 import { useTranslations } from '@/hooks/use-translations';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
-import { reports, mapMarkers, generateNewReportId, type Report, type MapMarkerData } from '@/lib/data';
+import { useDataContext } from '@/hooks/use-data';
 
 type FlowiseData = {
   location: string;
@@ -28,84 +28,25 @@ type FlowiseData = {
   priority: 'LOW' | 'MEDIUM' | 'HIGH';
 };
 
-
 export function MainLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { t } = useTranslations();
   const { toast } = useToast();
-
-  const geocodeLocation = React.useCallback(async (address: string): Promise<{ lat: number; lng: number } | null> => {
-    const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-    if (!apiKey) {
-      console.error("Google Maps API Key is missing.");
-      return null;
-    }
-    const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&key=${apiKey}&region=UG`;
-
-    try {
-      const response = await fetch(url);
-      const data = await response.json();
-      if (data.status === 'OK') {
-        return data.results[0].geometry.location;
-      } else {
-        console.error('Geocoding failed:', data.status, data.error_message);
-        return null;
-      }
-    } catch (error) {
-      console.error('Error fetching geocode data:', error);
-      return null;
-    }
-  }, []);
+  const { addReport } = useDataContext();
 
   const handleFlowiseData = React.useCallback(async (event: Event) => {
     const customEvent = event as CustomEvent<FlowiseData>;
     const data = customEvent.detail;
-
+  
     if (data && data.location && data.problem && data.priority) {
-      const position = await geocodeLocation(data.location);
-
-      if (!position) {
-        toast({
-            variant: "destructive",
-            title: t('errorProcessing'),
-            description: "Could not find coordinates for the provided location.",
-        });
-        return;
-      }
-
-      const newId = generateNewReportId();
-      const currentDate = new Date().toISOString().split('T')[0];
-
-      const newReport: Report = {
-        id: newId,
-        location: data.location,
-        problem: data.problem,
-        description: data.description,
-        priority: data.priority,
-        date: currentDate,
-        status: 'OPEN',
-      };
-
-      const newMapMarker: MapMarkerData = {
-        id: newId,
-        position: position,
-        problem: data.problem,
-        priority: data.priority,
-        date: currentDate,
-        status: 'OPEN',
-        description: data.description,
-      };
-
-      reports.unshift(newReport);
-      mapMarkers.unshift(newMapMarker);
-
+      await addReport(data);
+  
       toast({
         title: t('reportThanks'),
-        description: `Report ${newId} for ${data.location} has been created.`,
+        description: `Report for ${data.location} has been created.`,
       });
-      
     }
-  }, [t, toast, geocodeLocation]);
+  }, [t, toast, addReport]);
 
   React.useEffect(() => {
     window.addEventListener('flowise-json', handleFlowiseData);

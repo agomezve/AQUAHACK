@@ -2,11 +2,12 @@
 
 import { AuthoritiesTable } from '@/components/authorities-table';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { reports } from '@/lib/data';
+import { useDataContext } from '@/hooks/use-data';
 import { useTranslations } from '@/hooks/use-translations';
 
 export default function AuthoritiesPage() {
   const { t } = useTranslations();
+  const { reports } = useDataContext();
 
   return (
     <div className="container mx-auto py-8">
@@ -18,7 +19,7 @@ export default function AuthoritiesPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <AuthoritiesTable initialReports={reports} />
+          <AuthoritiesTable reports={reports} />
         </CardContent>
       </Card>
     </div>
