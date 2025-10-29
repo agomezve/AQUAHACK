@@ -1,13 +1,11 @@
 'use client';
 
 import { FlowiseChatbot } from '@/components/flowise-chatbot';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { useTranslations } from '@/hooks/use-translations';
 import { reports, mapMarkers, generateNewReportId, type Report, type MapMarkerData } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
-import { useState, useEffect, useCallback } from 'react';
+import { useEffect, useCallback } from 'react';
+import { useTranslations } from '@/hooks/use-translations';
 
-// Define the structure of the JSON expected from Flowise
 type FlowiseData = {
   location: string;
   problem: 'BROKEN_PUMP' | 'TURBID_WATER' | 'DEAD_ANIMALS' | 'BAD_SMELL' | 'SICKNESS_AFTER_DRINKING';
@@ -41,7 +39,6 @@ export default function ReportIssuePage() {
       return null;
     }
   };
-
 
   const handleFlowiseData = useCallback(async (event: Event) => {
     const customEvent = event as CustomEvent<FlowiseData>;
@@ -82,8 +79,6 @@ export default function ReportIssuePage() {
         description: data.description,
       };
 
-      // NOTE: In a real application, this would be an API call to a backend.
-      // Here, we are directly mutating the in-memory array.
       reports.unshift(newReport);
       mapMarkers.unshift(newMapMarker);
 
@@ -104,18 +99,8 @@ export default function ReportIssuePage() {
 
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="container mx-auto flex max-w-4xl flex-1 flex-col py-4 md:py-8">
-        <Card className="flex flex-1 flex-col overflow-hidden">
-          <CardHeader>
-            <CardTitle>{t('aiChatReport')}</CardTitle>
-            <CardDescription>{t('welcomeMessage')}</CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-1 flex-col">
-             <FlowiseChatbot />
-          </CardContent>
-        </Card>
-      </div>
+    <div className="h-full w-full">
+      <FlowiseChatbot />
     </div>
   );
 }

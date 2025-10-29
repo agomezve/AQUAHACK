@@ -42,7 +42,7 @@ export function FlowiseChatbot() {
           theme: {
             chatWindow: {
               welcomeMessage: t('welcomeMessage'),
-              backgroundColor: "hsl(var(--card))",
+              backgroundColor: "hsl(var(--background))",
               height: '100%',
               width: '100%',
               fontSize: 16,
