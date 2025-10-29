@@ -21,7 +21,7 @@ import {
 import { useDataContext } from '@/hooks/use-data';
 
 export function MapDashboard() {
-  const { markers: allMapMarkers } = useDataContext();
+  const { mapMarkers: allMapMarkers } = useDataContext();
   const [markers, setMarkers] = React.useState<MapMarkerData[]>(allMapMarkers);
   const [problem, setProblem] = React.useState('all');
   const [priority, setPriority] = React.useState('all');
