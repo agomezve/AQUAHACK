@@ -67,8 +67,9 @@ export function FlowiseChatbot() {
                 backgroundColor: "hsl(var(--primary))",
                 right: 20,
                 bottom: 20,
-                size: "medium",
+                size: "large",
                 iconColor: "white",
+                boxShadow: "0 4px 14px 0 rgba(0, 0, 0, 0.25)",
             }
           }
         });
