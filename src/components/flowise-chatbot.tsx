@@ -29,7 +29,7 @@ export function FlowiseChatbot() {
     script.onload = () => {
       if (window.Chatbot) {
         window.Chatbot.init({
-          chatflowid: '1cc87575-ba73-40d9-bd07-5b03a1303d24',
+          chatflowid: 'b3286db5-ce2d-46b4-9666-dfd7b6456117',
           apiHost: 'https://cloud.flowiseai.com',
           chatflowConfig: {
             onMessage: (message: { type: string; message: any; isJSON: boolean }) => {
