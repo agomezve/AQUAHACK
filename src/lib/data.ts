@@ -217,6 +217,13 @@ export const reports: Report[] = [
   }
 ];
 
+export const generateNewReportId = (): string => {
+  const existingIds = reports.map(r => parseInt(r.id.split('-')[1]));
+  const maxId = Math.max(0, ...existingIds);
+  const newId = maxId + 1;
+  return `REP-${String(newId).padStart(3, '0')}`;
+};
+
 
 // Note: The content of resources is now managed in en.json and es.json
 // This remains as a structural example but is not directly used in the UI anymore.
