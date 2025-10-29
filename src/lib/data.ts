@@ -32,7 +32,7 @@ export const reports: Report[] = [
     problem: 'BROKEN_PUMP',
     description: 'report_desc_1',
     priority: 'HIGH',
-    date: '2024-08-01',
+    date: '2025-01-15',
     status: 'OPEN',
   },
   {
@@ -41,8 +41,8 @@ export const reports: Report[] = [
     problem: 'SICKNESS_AFTER_DRINKING',
     description: 'report_desc_2',
     priority: 'HIGH',
-    date: '2024-08-02',
-    status: 'OPEN',
+    date: '2025-02-20',
+    status: 'In Progress',
   },
   {
     id: 'REP-003',
@@ -50,7 +50,7 @@ export const reports: Report[] = [
     problem: 'TURBID_WATER',
     description: 'report_desc_3',
     priority: 'LOW',
-    date: '2024-08-03',
+    date: '2025-03-10',
     status: 'OPEN',
   },
   {
@@ -59,8 +59,8 @@ export const reports: Report[] = [
     problem: 'BAD_SMELL',
     description: 'report_desc_4',
     priority: 'MEDIUM',
-    date: '2024-08-04',
-    status: 'OPEN',
+    date: '2025-04-05',
+    status: 'In Progress',
   },
   {
     id: 'REP-005',
@@ -68,7 +68,7 @@ export const reports: Report[] = [
     problem: 'DEAD_ANIMALS',
     description: 'report_desc_5',
     priority: 'MEDIUM',
-    date: '2024-08-05',
+    date: '2025-05-21',
     status: 'OPEN',
   },
   {
@@ -77,8 +77,8 @@ export const reports: Report[] = [
     problem: 'BROKEN_PUMP',
     description: 'report_desc_6',
     priority: 'MEDIUM',
-    date: '2024-08-06',
-    status: 'OPEN',
+    date: '2025-06-18',
+    status: 'In Progress',
   },
   {
     id: 'REP-007',
@@ -86,7 +86,7 @@ export const reports: Report[] = [
     problem: 'TURBID_WATER',
     description: 'report_desc_7',
     priority: 'LOW',
-    date: '2024-08-07',
+    date: '2025-07-22',
     status: 'OPEN',
   },
   {
@@ -95,8 +95,8 @@ export const reports: Report[] = [
     problem: 'SICKNESS_AFTER_DRINKING',
     description: 'report_desc_8',
     priority: 'HIGH',
-    date: '2024-08-08',
-    status: 'OPEN',
+    date: '2025-08-01',
+    status: 'In Progress',
   },
   {
     id: 'REP-009',
@@ -104,7 +104,7 @@ export const reports: Report[] = [
     problem: 'BAD_SMELL',
     description: 'report_desc_9',
     priority: 'MEDIUM',
-    date: '2024-08-09',
+    date: '2025-09-12',
     status: 'OPEN',
   },
   {
@@ -113,8 +113,8 @@ export const reports: Report[] = [
     problem: 'BROKEN_PUMP',
     description: 'report_desc_10',
     priority: 'LOW',
-    date: '2024-08-10',
-    status: 'OPEN',
+    date: '2025-10-02',
+    status: 'In Progress',
   },
   {
     id: 'REP-011',
@@ -122,7 +122,7 @@ export const reports: Report[] = [
     problem: 'DEAD_ANIMALS',
     description: 'report_desc_11',
     priority: 'HIGH',
-    date: '2024-08-11',
+    date: '2025-01-25',
     status: 'OPEN',
   },
   {
@@ -131,8 +131,8 @@ export const reports: Report[] = [
     problem: 'BAD_SMELL',
     description: 'report_desc_12',
     priority: 'HIGH',
-    date: '2024-08-12',
-    status: 'OPEN',
+    date: '2025-02-14',
+    status: 'In Progress',
   },
   {
     id: 'REP-013',
@@ -140,7 +140,7 @@ export const reports: Report[] = [
     problem: 'BROKEN_PUMP',
     description: 'report_desc_13',
     priority: 'MEDIUM',
-    date: '2024-08-13',
+    date: '2025-03-29',
     status: 'OPEN',
   },
   {
@@ -149,8 +149,8 @@ export const reports: Report[] = [
     problem: 'DEAD_ANIMALS',
     description: 'report_desc_14',
     priority: 'MEDIUM',
-    date: '2024-08-14',
-    status: 'OPEN',
+    date: '2025-04-19',
+    status: 'In Progress',
   },
   {
     id: 'REP-015',
@@ -158,7 +158,7 @@ export const reports: Report[] = [
     problem: 'TURBID_WATER',
     description: 'report_desc_15',
     priority: 'MEDIUM',
-    date: '2024-08-15',
+    date: '2025-05-08',
     status: 'OPEN',
   },
   {
@@ -167,8 +167,8 @@ export const reports: Report[] = [
     problem: 'SICKNESS_AFTER_DRINKING',
     description: 'report_desc_16',
     priority: 'LOW',
-    date: '2024-08-16',
-    status: 'OPEN',
+    date: '2025-06-23',
+    status: 'In Progress',
   },
   {
     id: 'REP-017',
@@ -176,7 +176,7 @@ export const reports: Report[] = [
     problem: 'BROKEN_PUMP',
     description: 'report_desc_17',
     priority: 'MEDIUM',
-    date: '2024-08-17',
+    date: '2025-07-17',
     status: 'OPEN',
   },
   {
@@ -185,8 +185,8 @@ export const reports: Report[] = [
     problem: 'BAD_SMELL',
     description: 'report_desc_18',
     priority: 'HIGH',
-    date: '2024-08-18',
-    status: 'OPEN',
+    date: '2025-08-30',
+    status: 'In Progress',
   },
   {
     id: 'REP-019',
@@ -194,7 +194,7 @@ export const reports: Report[] = [
     problem: 'TURBID_WATER',
     description: 'report_desc_19',
     priority: 'MEDIUM',
-    date: '2024-08-19',
+    date: '2025-09-09',
     status: 'OPEN',
   },
   {
@@ -203,8 +203,8 @@ export const reports: Report[] = [
     problem: 'DEAD_ANIMALS',
     description: 'report_desc_20',
     priority: 'LOW',
-    date: '2024-08-20',
-    status: 'OPEN',
+    date: '2025-10-14',
+    status: 'In Progress',
   },
   {
     id: 'REP-021',
@@ -212,8 +212,8 @@ export const reports: Report[] = [
     problem: 'SICKNESS_AFTER_DRINKING',
     description: 'report_desc_21',
     priority: 'HIGH',
-    date: '2024-08-21',
-    status: 'OPEN',
+    date: '2025-08-21',
+    status: 'In Progress',
   }
 ];
 
@@ -251,7 +251,7 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'BROKEN_PUMP',
         description: 'report_desc_1',
         priority: 'HIGH',
-        date: '2024-08-01',
+        date: '2025-01-15',
         status: 'OPEN',
     },
     {
@@ -260,8 +260,8 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'SICKNESS_AFTER_DRINKING',
         description: 'report_desc_2',
         priority: 'HIGH',
-        date: '2024-08-02',
-        status: 'OPEN',
+        date: '2025-02-20',
+        status: 'In Progress',
     },
     {
         id: 'REP-003',
@@ -269,7 +269,7 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'TURBID_WATER',
         description: 'report_desc_3',
         priority: 'LOW',
-        date: '2024-08-03',
+        date: '2025-03-10',
         status: 'OPEN',
     },
     {
@@ -278,8 +278,8 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'BAD_SMELL',
         description: 'report_desc_4',
         priority: 'MEDIUM',
-        date: '2024-08-04',
-        status: 'OPEN',
+        date: '2025-04-05',
+        status: 'In Progress',
     },
     {
         id: 'REP-005',
@@ -287,7 +287,7 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'DEAD_ANIMALS',
         description: 'report_desc_5',
         priority: 'MEDIUM',
-        date: '2024-08-05',
+        date: '2025-05-21',
         status: 'OPEN',
     },
     {
@@ -296,8 +296,8 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'BROKEN_PUMP',
         description: 'report_desc_6',
         priority: 'MEDIUM',
-        date: '2024-08-06',
-        status: 'OPEN',
+        date: '2025-06-18',
+        status: 'In Progress',
     },
     {
         id: 'REP-007',
@@ -305,7 +305,7 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'TURBID_WATER',
         description: 'report_desc_7',
         priority: 'LOW',
-        date: '2024-08-07',
+        date: '2025-07-22',
         status: 'OPEN',
     },
     {
@@ -314,8 +314,8 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'SICKNESS_AFTER_DRINKING',
         description: 'report_desc_8',
         priority: 'HIGH',
-        date: '2024-08-08',
-        status: 'OPEN',
+        date: '2025-08-01',
+        status: 'In Progress',
     },
     {
         id: 'REP-009',
@@ -323,7 +323,7 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'BAD_SMELL',
         description: 'report_desc_9',
         priority: 'MEDIUM',
-        date: '2024-08-09',
+        date: '2025-09-12',
         status: 'OPEN',
     },
     {
@@ -332,8 +332,8 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'BROKEN_PUMP',
         description: 'report_desc_10',
         priority: 'LOW',
-        date: '2024-08-10',
-        status: 'OPEN',
+        date: '2025-10-02',
+        status: 'In Progress',
     },
     {
         id: 'REP-011',
@@ -341,7 +341,7 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'DEAD_ANIMALS',
         description: 'report_desc_11',
         priority: 'HIGH',
-        date: '2024-08-11',
+        date: '2025-01-25',
         status: 'OPEN',
     },
     {
@@ -350,8 +350,8 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'BAD_SMELL',
         description: 'report_desc_12',
         priority: 'HIGH',
-        date: '2024-08-12',
-        status: 'OPEN',
+        date: '2025-02-14',
+        status: 'In Progress',
     },
     {
         id: 'REP-013',
@@ -359,7 +359,7 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'BROKEN_PUMP',
         description: 'report_desc_13',
         priority: 'MEDIUM',
-        date: '2024-08-13',
+        date: '2025-03-29',
         status: 'OPEN',
     },
     {
@@ -368,8 +368,8 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'DEAD_ANIMALS',
         description: 'report_desc_14',
         priority: 'MEDIUM',
-        date: '2024-08-14',
-        status: 'OPEN',
+        date: '2025-04-19',
+        status: 'In Progress',
     },
     {
         id: 'REP-015',
@@ -377,7 +377,7 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'TURBID_WATER',
         description: 'report_desc_15',
         priority: 'MEDIUM',
-        date: '2024-08-15',
+        date: '2025-05-08',
         status: 'OPEN',
     },
     {
@@ -386,8 +386,8 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'SICKNESS_AFTER_DRINKING',
         description: 'report_desc_16',
         priority: 'LOW',
-        date: '2024-08-16',
-        status: 'OPEN',
+        date: '2025-06-23',
+        status: 'In Progress',
     },
     {
         id: 'REP-017',
@@ -395,7 +395,7 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'BROKEN_PUMP',
         description: 'report_desc_17',
         priority: 'MEDIUM',
-        date: '2024-08-17',
+        date: '2025-07-17',
         status: 'OPEN',
     },
     {
@@ -404,8 +404,8 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'BAD_SMELL',
         description: 'report_desc_18',
         priority: 'HIGH',
-        date: '2024-08-18',
-        status: 'OPEN',
+        date: '2025-08-30',
+        status: 'In Progress',
     },
     {
         id: 'REP-019',
@@ -413,7 +413,7 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'TURBID_WATER',
         description: 'report_desc_19',
         priority: 'MEDIUM',
-        date: '2024-08-19',
+        date: '2025-09-09',
         status: 'OPEN',
     },
     {
@@ -422,8 +422,8 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'DEAD_ANIMALS',
         description: 'report_desc_20',
         priority: 'LOW',
-        date: '2024-08-20',
-        status: 'OPEN',
+        date: '2025-10-14',
+        status: 'In Progress',
     },
     {
         id: 'REP-021',
@@ -431,9 +431,11 @@ export const mapMarkers: MapMarkerData[] = [
         problem: 'SICKNESS_AFTER_DRINKING',
         description: 'report_desc_21',
         priority: 'HIGH',
-        date: '2024-08-21',
-        status: 'OPEN',
+        date: '2025-08-21',
+        status: 'In Progress',
     }
 ];
+
+    
 
     
